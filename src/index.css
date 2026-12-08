@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #ffffff;
+  --surface: #f4f4f1;
+  --ink: #0b0b0c;
+  --muted: #6a6a72;
+  --line: #e3e3de;
+  --line-strong: #c7c7c1;
+  --accent: #e10600;
+  --accent-ink: #ffffff;
+  --accent-2: #0047ff;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0b0b0c;
+  --surface: #151517;
+  --ink: #f4f4f1;
+  --muted: #9d9da5;
+  --line: #26262a;
+  --line-strong: #3b3b42;
+  --accent: #ff4a3d;
+  --accent-ink: #14100f;
+  --accent-2: #6f95ff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent2: var(--accent-2);
+
+  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 md:px-10;
+  }
+
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-[0.18em] text-muted;
+  }
+
+  .display {
+    @apply font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.025em];
+  }
+
+  .h2 {
+    @apply font-heading text-lg font-bold uppercase tracking-[-0.01em] md:text-xl;
+  }
+
+  .rule {
+    @apply h-px w-full bg-line;
+  }
+
+  .card {
+    @apply border border-line bg-paper transition-colors duration-200;
+  }
+
+  .card-hover {
+    @apply hover:border-line-strong;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 select-none;
+  }
+
+  .btn-solid {
+    @apply bg-ink text-paper hover:border-accent hover:bg-accent hover:text-accent-ink;
+  }
+
+  .btn-outline {
+    @apply text-ink hover:bg-ink hover:text-paper;
+  }
+
+  .btn-accent {
+    @apply border-accent bg-accent text-accent-ink hover:border-ink hover:bg-ink hover:text-paper;
+  }
+
+  .btn-sm {
+    @apply px-3 py-2 text-[10px];
+  }
+
+  .field {
+    @apply w-full border border-line bg-paper px-3 py-2.5 text-sm outline-none transition-colors focus:border-ink;
+  }
+
+  .chip {
+    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted;
+  }
+
+  .link-underline {
+    @apply underline decoration-line underline-offset-4 transition-colors hover:decoration-accent;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .print-plain {
+    border-color: #000 !important;
+    background: #fff !important;
+  }
+}
