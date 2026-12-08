@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { subjects } from '../data/curriculum'
 
 const KEY = 'dslib.v3'
+const STORAGE_VERSION = 2
 
 export const defaultProfile = {
   name: 'Ravella Susmitha',
@@ -9,7 +10,7 @@ export const defaultProfile = {
   program: 'B.Tech — Data Science',
   dept: 'Computer Science & Engineering (Data Science)',
   section: '2',
-  semester: 'III',
+  semester: '6',
   faculty: 'S. Bosubabu, Assistant Professor',
   university: 'Mohan Babu University',
   email: '24102a030104@mbu.ac.in',
@@ -19,6 +20,7 @@ export const defaultProfile = {
 }
 
 const initialState = {
+  version: STORAGE_VERSION,
   profile: defaultProfile,
   theme: null,
   done: {},
@@ -39,10 +41,13 @@ function readInitial() {
     typeof window !== 'undefined' &&
     window.matchMedia &&
     window.matchMedia('(prefers-color-scheme: dark)').matches
+  const versionChanged = stored.version !== STORAGE_VERSION
   return {
     ...initialState,
     ...stored,
-    profile: { ...defaultProfile, ...(stored.profile || {}) },
+    version: STORAGE_VERSION,
+    // Identity details ship with the code; saved progress and notes survive updates.
+    profile: versionChanged ? { ...defaultProfile } : { ...defaultProfile, ...(stored.profile || {}) },
     theme: stored.theme || (prefersDark ? 'dark' : 'light'),
   }
 }
