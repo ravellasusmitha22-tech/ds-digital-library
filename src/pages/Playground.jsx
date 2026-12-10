@@ -61,8 +61,8 @@ marks = 34 + 5.4 * hours + np.random.normal(0, 4, 10)
 slope, intercept = np.polyfit(hours, marks, 1)
 
 fig, ax = plt.subplots(figsize=(6, 3.6))
-ax.scatter(hours, marks, color="#e10600", zorder=3)
-ax.plot(hours, slope * hours + intercept, color="#0b0b0c", lw=1.4)
+ax.scatter(hours, marks, color="#7b1b1b", zorder=3)
+ax.plot(hours, slope * hours + intercept, color="#211710", lw=1.4)
 ax.set_xlabel("Study hours")
 ax.set_ylabel("Marks")
 ax.set_title("Hours vs marks")
@@ -320,7 +320,7 @@ function PythonPanel() {
                     key={index}
                     src={`data:image/png;base64,${figure}`}
                     alt={`Plot ${index + 1} produced by the Python code`}
-                    className="w-full border border-line bg-white"
+                    className="w-full border border-line bg-paper"
                   />
                 ))}
               </div>

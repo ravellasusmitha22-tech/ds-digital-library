@@ -3,28 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #ffffff;
-  --surface: #f4f4f1;
-  --ink: #0b0b0c;
-  --muted: #6a6a72;
-  --line: #e3e3de;
-  --line-strong: #c7c7c1;
-  --accent: #e10600;
-  --accent-ink: #ffffff;
-  --accent-2: #0047ff;
+  --paper: #f4ead6;
+  --surface: #ebdfc5;
+  --ink: #211710;
+  --muted: #6b5940;
+  --line: #d9c7a3;
+  --line-strong: #b8a178;
+  --accent: #7b1b1b;
+  --accent-ink: #f8eeda;
+  --accent-2: #a8842f;
+  --gold: #a8842f;
   color-scheme: light;
 }
 
 .dark {
-  --paper: #0b0b0c;
-  --surface: #151517;
-  --ink: #f4f4f1;
-  --muted: #9d9da5;
-  --line: #26262a;
-  --line-strong: #3b3b42;
-  --accent: #ff4a3d;
-  --accent-ink: #14100f;
-  --accent-2: #6f95ff;
+  --paper: #12100c;
+  --surface: #1b1711;
+  --ink: #efe3c9;
+  --muted: #a4957a;
+  --line: #2d2719;
+  --line-strong: #463c28;
+  --accent: #d3ad55;
+  --accent-ink: #171207;
+  --accent-2: #b8543f;
+  --gold: #d3ad55;
   color-scheme: dark;
 }
 
@@ -38,9 +40,10 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent2: var(--accent-2);
+  --color-gold: var(--gold);
 
-  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-sans: "EB Garamond", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -51,15 +54,35 @@
 
   body {
     background-color: var(--paper);
+    background-image:
+      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%),
+      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 65%);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  .dark body {
+    background-image:
+      radial-gradient(1.2px 1.2px at 34px 48px, rgba(247, 232, 190, 0.55), transparent),
+      radial-gradient(1px 1px at 168px 122px, rgba(230, 214, 170, 0.4), transparent),
+      radial-gradient(1.6px 1.6px at 286px 62px, rgba(255, 244, 208, 0.6), transparent),
+      radial-gradient(1px 1px at 92px 196px, rgba(214, 196, 150, 0.35), transparent),
+      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 62%),
+      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 65%);
+    background-size: 340px 240px, 340px 240px, 340px 240px, 340px 240px, auto, auto, auto;
+    background-attachment: fixed;
+  }
+
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
   }
 
   h1,
@@ -87,19 +110,25 @@
   }
 
   .display {
-    @apply font-heading font-extrabold uppercase leading-[0.9] tracking-[-0.025em];
+    @apply font-heading font-bold uppercase leading-[0.92] tracking-[0.01em];
   }
 
   .h2 {
-    @apply font-heading text-lg font-bold uppercase tracking-[-0.01em] md:text-xl;
+    @apply font-heading text-lg font-bold uppercase tracking-[0.02em] md:text-xl;
   }
 
   .rule {
-    @apply h-px w-full bg-line;
+    @apply h-px w-full;
+    background: linear-gradient(90deg, var(--line-strong), var(--line) 55%, transparent);
+  }
+
+  .gilt {
+    box-shadow: inset 0 -1px 0 0 color-mix(in srgb, var(--gold) 45%, transparent);
   }
 
   .card {
     @apply border border-line bg-paper transition-colors duration-200;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 12%, transparent);
   }
 
   .card-hover {
@@ -107,15 +136,19 @@
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 select-none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 select-none;
+  }
+
+  .btn:hover {
+    border-color: var(--ink);
   }
 
   .btn-solid {
-    @apply bg-ink text-paper hover:border-accent hover:bg-accent hover:text-accent-ink;
+    @apply border-ink bg-ink text-paper hover:border-accent hover:bg-accent hover:text-accent-ink;
   }
 
   .btn-outline {
-    @apply text-ink hover:bg-ink hover:text-paper;
+    @apply text-ink hover:border-gold hover:bg-ink hover:text-paper;
   }
 
   .btn-accent {
@@ -127,7 +160,7 @@
   }
 
   .field {
-    @apply w-full border border-line bg-paper px-3 py-2.5 text-sm outline-none transition-colors focus:border-ink;
+    @apply w-full border border-line bg-paper px-3 py-2.5 text-sm outline-none transition-colors focus:border-gold;
   }
 
   .chip {
@@ -135,7 +168,25 @@
   }
 
   .link-underline {
-    @apply underline decoration-line underline-offset-4 transition-colors hover:decoration-accent;
+    @apply underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1 1 auto;
+    background: currentColor;
+    opacity: 0.45;
   }
 }
 

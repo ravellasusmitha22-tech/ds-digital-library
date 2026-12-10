@@ -38,16 +38,17 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+      <header className="no-print gilt sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
         <div className="wrap">
           <div className="flex h-14 items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2.5" aria-label="Data Science Digital Library, home">
-              <span className="flex h-[26px] w-[26px] items-center justify-center bg-ink font-mono text-[9.5px] font-medium tracking-tight text-paper">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-gold/70 font-heading text-[10.5px] font-bold tracking-[0.02em]">
                 DS
+                <span className="pointer-events-none absolute inset-[3px] rounded-full border border-gold/30" aria-hidden="true" />
               </span>
-              <span className="font-mono text-[10px] uppercase leading-tight tracking-[0.16em]">
+              <span className="font-heading text-[11px] uppercase leading-tight tracking-[0.16em]">
                 Digital Library
-                <span className="hidden text-muted sm:inline"> / MBU</span>
+                <span className="hidden font-sans normal-case tracking-normal text-muted sm:inline"> · MBU</span>
               </span>
             </Link>
 
@@ -92,7 +93,7 @@ export default function Layout({ children }) {
                       <>
                         <span className={isActive ? 'text-accent' : 'text-line-strong'}>{item.n}</span>
                         {item.label}
-                        {isActive && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />}
+                        {isActive && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-gold" />}
                       </>
                     )}
                   </NavLink>
@@ -142,7 +143,10 @@ export default function Layout({ children }) {
               <p className="mt-1 text-[12.5px] text-muted">Semester {profile.semester}</p>
             </div>
           </div>
-          <div className="mt-10 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[11px] text-muted sm:flex-row">
+          <div className="ornament mt-10">
+            <span aria-hidden="true">✦</span>
+          </div>
+          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[11px] text-muted sm:flex-row">
             <span>© 2026 {profile.university}</span>
             <span className="font-mono text-[9.5px] uppercase tracking-[0.12em]">
               Local-first · React + Vite · No tracking

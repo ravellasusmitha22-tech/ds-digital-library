@@ -308,7 +308,7 @@ print("median :", round(float(np.median(marks)), 2))
 print("std    :", round(float(marks.std()), 2))
 print("skew   :", round(float(((marks - marks.mean()) ** 3).mean() / marks.std() ** 3), 2))
 
-plt.hist(marks, bins=12, color="#e10600", edgecolor="white")
+plt.hist(marks, bins=12, color="#7b1b1b", edgecolor="white")
 plt.title("Distribution of marks")
 plt.xlabel("marks")
 plt.ylabel("students")

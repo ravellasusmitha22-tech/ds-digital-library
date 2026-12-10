@@ -43,6 +43,7 @@ export default function IdCard() {
       <div className="flex justify-center py-10 md:py-14">
         <div className="w-full max-w-[440px] border border-ink bg-paper">
           <div className="h-1.5 bg-accent" />
+          <div className="h-px bg-gold/40" />
           <div className="flex items-start justify-between px-6 pt-5">
             <div>
               <div className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em]">
@@ -52,15 +53,17 @@ export default function IdCard() {
                 Student identity card · 2026–27
               </div>
             </div>
-            <div className="flex h-8 w-8 items-center justify-center bg-ink font-mono text-[9px] tracking-tight text-paper">
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-gold/70 font-heading text-[10px] font-bold tracking-[0.02em]">
               DS
+              <span className="pointer-events-none absolute inset-[3px] rounded-full border border-gold/30" aria-hidden="true" />
             </div>
           </div>
 
           <div className="px-6 pt-7">
             <div className="flex items-center gap-4">
-              <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center border border-ink font-heading text-[22px] font-bold leading-none">
+              <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center border border-line-strong font-heading text-[22px] font-bold leading-none">
                 {initials(profile.name)}
+                <span className="pointer-events-none absolute inset-[4px] border border-gold/40" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <div className="font-heading text-[21px] font-bold uppercase leading-[1.1]">

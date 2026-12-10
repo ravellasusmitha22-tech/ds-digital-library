@@ -5,8 +5,8 @@ export function Page({ n, eyebrow, title, intro, children, aside }) {
     <div className="wrap print-plain">
       <header className="border-b border-line pb-8 pt-10 md:pb-10 md:pt-14">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] tracking-[0.18em] text-accent">{n}</span>
-          <span className="h-px w-8 bg-accent" />
+          <span className="font-mono text-[10px] tracking-[0.18em] text-gold">{n}</span>
+          <span className="h-px w-8 bg-gold" />
           <span className="label">{eyebrow}</span>
         </div>
         <div className="mt-6 grid items-end gap-6 md:grid-cols-12">
@@ -28,7 +28,7 @@ export function SectionHead({ title, note, action, className = '' }) {
       className={`flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3 ${className}`}
     >
       <div className="flex items-baseline gap-3">
-        <span className="mb-[3px] h-1.5 w-1.5 shrink-0 bg-accent" />
+        <span className="mb-[4px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
         <h2 className="h2">{title}</h2>
         {note && <span className="label hidden sm:inline">{note}</span>}
       </div>
@@ -126,7 +126,7 @@ export function Tabs({ tabs, value, onChange, className = '' }) {
                 {tab.count}
               </span>
             )}
-            {active && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-accent" />}
+            {active && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-gold" />}
           </button>
         )
       })}

@@ -31,13 +31,13 @@ export default function Home() {
         <div className="wrap grid gap-10 py-10 md:grid-cols-12 md:py-16">
           <div className="md:col-span-7">
             <div className="flex items-center gap-3">
-              <span className="h-2 w-2 bg-accent" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
               <span className="label">Student command centre</span>
             </div>
             <h1 className="display mt-6 text-[clamp(2.9rem,7.4vw,5.4rem)]">
               Data
               <br />
-              Science<span className="text-accent">.</span>
+              Science<span className="text-gold">.</span>
             </h1>
             <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted">
               Digital library · Lab hub · Semester {profile.semester}
