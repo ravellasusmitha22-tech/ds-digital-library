@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV } from '../lib/nav'
 import { useStore } from '../lib/store'
+import MagicBackground from './MagicBackground'
 
 function SunIcon() {
   return (
@@ -37,7 +38,8 @@ export default function Layout({ children }) {
   }, [open])
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="relative isolate flex min-h-screen flex-col">
+      <MagicBackground />
       <header className="no-print gilt sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
         <div className="wrap">
           <div className="flex h-14 items-center justify-between gap-4">
