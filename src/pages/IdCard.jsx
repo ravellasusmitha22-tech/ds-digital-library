@@ -46,10 +46,10 @@ export default function IdCard() {
           <div className="h-px bg-gold/40" />
           <div className="flex items-start justify-between px-6 pt-5">
             <div>
-              <div className="font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em]">
+              <div className="font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.16em]">
                 {profile.university}
               </div>
-              <div className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.14em] text-muted">
+              <div className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted">
                 Student identity card · 2026–27
               </div>
             </div>
@@ -79,32 +79,32 @@ export default function IdCard() {
           <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line px-6 py-4">
             <div className="col-span-2">
               <dt className="label">Department</dt>
-              <dd className="mt-0.5 text-[11.5px] leading-snug">{profile.dept}</dd>
+              <dd className="mt-1 text-[12.5px] leading-snug">{profile.dept}</dd>
             </div>
             <div>
               <dt className="label">Programme</dt>
-              <dd className="mt-0.5 text-[11.5px] leading-snug">{profile.program}</dd>
+              <dd className="mt-1 text-[12.5px] leading-snug">{profile.program}</dd>
             </div>
             <div>
               <dt className="label">Section / Semester</dt>
-              <dd className="mt-0.5 text-[11.5px] leading-snug">
+              <dd className="mt-1 text-[12.5px] leading-snug">
                 {profile.section} / {profile.semester}
               </dd>
             </div>
             <div className="col-span-2">
               <dt className="label">Subject</dt>
-              <dd className="mt-0.5 text-[11.5px] leading-snug">Data Science · 22DS102006</dd>
+              <dd className="mt-1 text-[12.5px] leading-snug">Data Science · 22DS102006</dd>
             </div>
           </dl>
 
           <div className="flex items-end justify-between gap-4 border-t border-line px-6 py-4">
             <div className="min-w-0">
               <dt className="label">Faculty</dt>
-              <dd className="mt-0.5 text-[11px] leading-snug">{profile.faculty}</dd>
+              <dd className="mt-1 text-[12px] leading-snug">{profile.faculty}</dd>
             </div>
             <div className="shrink-0 text-right">
               <dt className="label">Valid through</dt>
-              <dd className="mt-0.5 font-mono text-[11px]">06 / 2028</dd>
+              <dd className="mt-1 font-mono text-[11.5px]">06 / 2028</dd>
             </div>
           </div>
 
@@ -117,7 +117,7 @@ export default function IdCard() {
                   'repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 8px)',
               }}
             />
-            <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted">
               MBU · CSE (DS)
             </span>
           </div>

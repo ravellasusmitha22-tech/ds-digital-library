@@ -74,7 +74,7 @@ export default function Subjects() {
                       >
                         <span
                           className={`font-mono text-[10px] ${
-                            isDone(module.id) ? 'text-accent' : 'text-line-strong'
+                            isDone(module.id) ? 'text-accent' : 'text-muted'
                           }`}
                         >
                           {String(module.n).padStart(2, '0')}

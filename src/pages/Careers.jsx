@@ -94,7 +94,7 @@ export default function Careers() {
                 <div key={phase.phase} className="bg-paper p-6">
                   <div className="flex items-baseline justify-between">
                     <span className="label">{phase.phase}</span>
-                    <span className="font-mono text-[9px] text-line-strong">●</span>
+                    <span className="font-mono text-[10px] text-muted">●</span>
                   </div>
                   <ul className="mt-3 space-y-2.5">
                     {phase.items.map((item) => (

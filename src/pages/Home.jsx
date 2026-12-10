@@ -42,7 +42,7 @@ export default function Home() {
             <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted">
               Digital library · Lab hub · Semester {profile.semester}
             </p>
-            <p className="mt-6 max-w-xl text-[14.5px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
               One workspace for the whole semester: {subjects.length} subjects, ten lecture modules,
               sixteen lab experiments and a Python runtime that works without installing anything.
             </p>
@@ -99,7 +99,7 @@ export default function Home() {
                   </span>
                 </div>
                 <Progress value={overall} className="mt-3" tone="accent" />
-                <p className="mt-2 text-[11px] text-muted">
+                <p className="mt-2 text-[11.5px] text-muted">
                   {doneCount} of {totalCount} modules and labs complete · saved in this browser
                 </p>
               </div>
@@ -127,7 +127,7 @@ export default function Home() {
                 <div className="mt-2 font-heading text-[clamp(1.7rem,3.2vw,2.4rem)] font-bold leading-none tabular-nums">
                   {value}
                 </div>
-                <div className="mt-2 text-[11px] leading-snug text-muted">{note}</div>
+                <div className="mt-2 text-[11.5px] leading-snug text-muted">{note}</div>
               </div>
             ))}
           </div>
@@ -182,7 +182,7 @@ export default function Home() {
                     <Progress value={p.labPct} className="mt-1.5" tone="accent" />
                   </div>
                   <div className="flex justify-end md:col-span-1">
-                    <span className="font-mono text-[11px] text-muted transition-colors group-hover:text-ink">
+                    <span className="font-mono text-[11.5px] text-muted transition-colors group-hover:text-ink">
                       →
                     </span>
                   </div>
@@ -205,7 +205,7 @@ export default function Home() {
                 Run real Python in the browser tab. NumPy, pandas, matplotlib and scikit-learn are
                 fetched the first time your code needs them.
               </p>
-              <ul className="mt-4 space-y-1.5 text-[12px] text-muted">
+              <ul className="mt-4 space-y-1.5 text-[12.5px] text-muted">
                 <li>— NumPy, pandas, SciPy</li>
                 <li>— Matplotlib figures rendered inline</li>
                 <li>— Scikit-learn models and metrics</li>
@@ -224,7 +224,7 @@ export default function Home() {
                 Validate Kubernetes, Compose and GitHub Actions manifests, then read the parsed
                 document as JSON with errors pinned to a line.
               </p>
-              <ul className="mt-4 space-y-1.5 text-[12px] text-muted">
+              <ul className="mt-4 space-y-1.5 text-[12.5px] text-muted">
                 <li>— Kubernetes Deployment &amp; Service</li>
                 <li>— Docker Compose stack</li>
                 <li>— GitHub Actions workflow</li>
@@ -325,7 +325,7 @@ export default function Home() {
               <div key={label} className="bg-paper px-5 py-6">
                 <div className="label">{label}</div>
                 <div className="mt-2 font-heading text-2xl font-bold">{value}</div>
-                <div className="mt-1 text-[11.5px] text-muted">{note}</div>
+                <div className="mt-1 text-[12px] text-muted">{note}</div>
               </div>
             ))}
           </div>

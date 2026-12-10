@@ -46,7 +46,7 @@ export default function Layout({ children }) {
                 DS
                 <span className="pointer-events-none absolute inset-[3px] rounded-full border border-gold/30" aria-hidden="true" />
               </span>
-              <span className="font-heading text-[11px] uppercase leading-tight tracking-[0.16em]">
+              <span className="font-heading text-[11.5px] uppercase leading-tight tracking-[0.16em]">
                 Digital Library
                 <span className="hidden font-sans normal-case tracking-normal text-muted sm:inline"> · MBU</span>
               </span>
@@ -91,7 +91,7 @@ export default function Layout({ children }) {
                   >
                     {({ isActive }) => (
                       <>
-                        <span className={isActive ? 'text-accent' : 'text-line-strong'}>{item.n}</span>
+                        <span className={isActive ? 'text-accent' : 'text-muted'}>{item.n}</span>
                         {item.label}
                         {isActive && <span className="absolute inset-x-0 bottom-0 h-[2px] bg-gold" />}
                       </>
@@ -138,7 +138,7 @@ export default function Layout({ children }) {
             <div className="md:col-span-3">
               <div className="label mb-3">Record</div>
               <p className="text-[12.5px] leading-relaxed">{profile.name}</p>
-              <p className="font-mono text-[11px] text-muted">{profile.roll}</p>
+              <p className="font-mono text-[11.5px] text-muted">{profile.roll}</p>
               <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{profile.university}</p>
               <p className="mt-1 text-[12.5px] text-muted">Semester {profile.semester}</p>
             </div>
@@ -146,9 +146,9 @@ export default function Layout({ children }) {
           <div className="ornament mt-10">
             <span aria-hidden="true">✦</span>
           </div>
-          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[11px] text-muted sm:flex-row">
+          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[11.5px] text-muted sm:flex-row">
             <span>© 2026 {profile.university}</span>
-            <span className="font-mono text-[9.5px] uppercase tracking-[0.12em]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
               Local-first · React + Vite · No tracking
             </span>
           </div>
@@ -186,7 +186,7 @@ export default function Layout({ children }) {
                       {({ isActive }) => (
                         <>
                           <span className="flex items-baseline gap-3">
-                            <span className={`font-mono text-[9px] ${isActive ? 'text-accent' : 'text-line-strong'}`}>
+                            <span className={`font-mono text-[10px] ${isActive ? 'text-accent' : 'text-muted'}`}>
                               {item.n}
                             </span>
                             <span className="font-heading text-base font-bold uppercase">{item.label}</span>

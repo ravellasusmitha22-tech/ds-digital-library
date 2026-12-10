@@ -285,7 +285,7 @@ function PythonPanel() {
         <div className="flex min-h-[320px] flex-col border border-line">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="label">Output</span>
-            <span className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.1em] text-muted">
+            <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
               <span
                 className={`h-1.5 w-1.5 ${
                   busy ? 'animate-pulse bg-accent' : status === 'Finished' ? 'bg-ink' : 'bg-line-strong'
@@ -335,7 +335,7 @@ function PythonPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[11.5px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[12px] leading-relaxed text-muted">
         The first run downloads the Python runtime and any libraries your code imports, so it can take
         ten to thirty seconds on a slow connection. After that the session stays warm. Your code never
         leaves this browser.
@@ -450,7 +450,7 @@ function YamlPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[11.5px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[12px] leading-relaxed text-muted">
         Structural validation only — this catches indentation, tabs and duplicate-key mistakes, not a
         cluster’s schema. Paste a manifest from the Cloud Computing labs to check it quickly.
       </p>

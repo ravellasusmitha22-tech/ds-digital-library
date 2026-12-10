@@ -20,7 +20,7 @@ export default function CodeBlock({ code, lang = 'python', className = '', maxHe
         <button
           type="button"
           onClick={copy}
-          className="cursor-pointer font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
+          className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
         >
           {copied ? 'Copied ✓' : 'Copy'}
         </button>

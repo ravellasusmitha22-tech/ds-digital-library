@@ -33,7 +33,7 @@ export default function CodeEditor({ value, onChange, onRun, rows = 16, ariaLabe
   return (
     <div className="flex overflow-hidden border border-line bg-surface/50">
       <div className="w-11 shrink-0 overflow-hidden border-r border-line bg-paper/40">
-        <div ref={gutterRef} className="py-3 pr-2 text-right font-mono text-[12px] leading-[1.65] text-muted/60">
+        <div ref={gutterRef} className="py-3 pr-2 text-right font-mono text-[12px] leading-[1.65] text-muted">
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i}>{i + 1}</div>
           ))}

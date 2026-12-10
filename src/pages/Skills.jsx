@@ -39,7 +39,7 @@ export default function Skills() {
             <span className="font-heading text-xl font-bold tabular-nums">{mastery}%</span>
           </div>
           <Progress value={mastery} className="mt-2" tone="accent" />
-          <p className="mt-2 text-[11px] text-muted">
+          <p className="mt-2 text-[11.5px] text-muted">
             {solved.length + learned.length} of {challenges.length + roadmapSkills.length} checkpoints
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function Skills() {
                   key={lang}
                   type="button"
                   onClick={() => setLangFilter(lang)}
-                  className={`cursor-pointer border px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.1em] transition-colors ${
+                  className={`cursor-pointer border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
                     langFilter === lang
                       ? 'border-ink bg-ink text-paper'
                       : 'border-line text-muted hover:border-line-strong hover:text-ink'
@@ -125,7 +125,7 @@ export default function Skills() {
                   <button
                     type="button"
                     onClick={() => toggleSolved(challenge.id)}
-                    className={`cursor-pointer border px-3 py-2 font-mono text-[9.5px] uppercase tracking-[0.1em] transition-colors ${
+                    className={`cursor-pointer border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
                       isSolved
                         ? 'border-accent bg-accent text-accent-ink'
                         : 'border-line text-muted hover:border-ink hover:text-ink'

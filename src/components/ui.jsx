@@ -5,7 +5,7 @@ export function Page({ n, eyebrow, title, intro, children, aside }) {
     <div className="wrap print-plain">
       <header className="border-b border-line pb-8 pt-10 md:pb-10 md:pt-14">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[10px] tracking-[0.18em] text-gold">{n}</span>
+          <span className="font-mono text-[10.5px] tracking-[0.18em] text-accent">{n}</span>
           <span className="h-px w-8 bg-gold" />
           <span className="label">{eyebrow}</span>
         </div>
@@ -77,7 +77,7 @@ export function Chip({ children, tone = 'default', className = '' }) {
   }
   return (
     <span
-      className={`inline-flex items-center border px-2 py-[3px] font-mono text-[9.5px] uppercase tracking-[0.1em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center border px-2 py-[3px] font-mono text-[10px] uppercase tracking-[0.1em] ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -116,13 +116,13 @@ export function Tabs({ tabs, value, onChange, className = '' }) {
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`relative -mb-px cursor-pointer pb-3 font-mono text-[10.5px] uppercase tracking-[0.12em] transition-colors ${
+            className={`relative -mb-px cursor-pointer pb-3 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
               active ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
           >
             {tab.label}
             {tab.count !== undefined && (
-              <span className={`ml-1.5 text-[9px] ${active ? 'text-accent' : 'text-line-strong'}`}>
+              <span className={`ml-1.5 text-[10px] ${active ? 'text-accent' : 'text-muted'}`}>
                 {tab.count}
               </span>
             )}

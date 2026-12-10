@@ -78,12 +78,12 @@ export default function Modules() {
                     type="button"
                     onClick={() => selectModule(module.id)}
                     className={`flex w-full cursor-pointer items-start gap-3 px-3 py-4 text-left transition-colors ${
-                      isActive ? 'bg-ink text-paper' : 'hover:bg-surface'
+                      isActive ? 'bg-surface text-ink shadow-[inset_2px_0_0_var(--gold)]' : 'hover:bg-surface/60'
                     }`}
                   >
                     <span
                       className={`font-mono text-[10px] leading-5 ${
-                        isActive ? 'text-accent' : 'text-line-strong'
+                        isActive ? 'text-accent' : 'text-muted'
                       }`}
                     >
                       {String(module.n).padStart(2, '0')}
@@ -91,8 +91,8 @@ export default function Modules() {
                     <span className="flex-1">
                       <span className="block text-[13px] font-medium leading-snug">{module.title}</span>
                       <span
-                        className={`mt-1 block font-mono text-[9.5px] uppercase tracking-[0.1em] ${
-                          isActive ? 'text-paper/60' : 'text-muted'
+                        className={`mt-1.5 block font-mono text-[10px] uppercase tracking-[0.1em] ${
+                          'text-muted'
                         }`}
                       >
                         {module.lectures} lectures · {module.hours}h
@@ -126,7 +126,7 @@ export default function Modules() {
             </Chip>
           </div>
 
-          <h2 className="display mt-5 text-[clamp(1.6rem,3.4vw,2.4rem)]">{active.title}</h2>
+          <h2 className="display mt-5 text-[clamp(1.5rem,3vw,2.1rem)] leading-[1.14]">{active.title}</h2>
           <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-muted">{active.summary}</p>
 
           <div className="mt-6 border-l-2 border-accent pl-4">
@@ -139,7 +139,7 @@ export default function Modules() {
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {active.topics.map((topic, index) => (
                 <li key={topic} className="flex items-start gap-3 border-b border-line py-2.5">
-                  <span className="font-mono text-[9.5px] text-line-strong">
+                  <span className="font-mono text-[10px] text-muted">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="text-[12.5px] leading-snug">{topic}</span>
@@ -209,7 +209,7 @@ export default function Modules() {
                 aria-label="Module notes"
               />
             ) : (
-              <div className="mt-4 space-y-3 text-[13.5px] leading-[1.75]">
+              <div className="mt-4 space-y-3 text-[14px] leading-[1.8]">
                 {noteText.split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

@@ -79,7 +79,7 @@ export default function Hackathons() {
               </div>
 
               <h2 className="mt-4 font-heading text-xl font-bold uppercase leading-tight">{hack.name}</h2>
-              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
                 {hack.org}
               </p>
               <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted">{hack.blurb}</p>
@@ -104,7 +104,7 @@ export default function Hackathons() {
               </dl>
 
               <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-muted">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
                   {hack.location}
                 </span>
                 <a

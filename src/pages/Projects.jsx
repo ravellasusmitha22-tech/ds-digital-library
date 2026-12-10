@@ -58,7 +58,7 @@ export default function Projects() {
                   {project.title}
                 </h2>
               </div>
-              <span className="shrink-0 font-heading text-2xl font-bold text-line-strong">
+              <span className="shrink-0 font-heading text-2xl font-bold text-muted">
                 {String(project.id.replace('p', '')).padStart(2, '0')}
               </span>
             </div>
@@ -79,12 +79,12 @@ export default function Projects() {
             </div>
 
             <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 [margin-top:1.25rem]">
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-muted">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
                 {project.level} · {project.status}
               </span>
               <Link
                 to="/skills"
-                className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+                className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
               >
                 Skills needed ↗
               </Link>

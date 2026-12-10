@@ -6,7 +6,7 @@
   --paper: #f4ead6;
   --surface: #ebdfc5;
   --ink: #211710;
-  --muted: #6b5940;
+  --muted: #5f4d37;
   --line: #d9c7a3;
   --line-strong: #b8a178;
   --accent: #7b1b1b;
@@ -20,7 +20,7 @@
   --paper: #12100c;
   --surface: #1b1711;
   --ink: #efe3c9;
-  --muted: #a4957a;
+  --muted: #b6a78b;
   --line: #2d2719;
   --line-strong: #463c28;
   --accent: #d3ad55;
@@ -106,7 +106,7 @@
   }
 
   .label {
-    @apply font-mono text-[10px] uppercase tracking-[0.18em] text-muted;
+    @apply font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted;
   }
 
   .display {
@@ -136,7 +136,7 @@
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 select-none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[11.5px] uppercase tracking-[0.14em] transition-colors duration-150 select-none;
   }
 
   .btn:hover {
@@ -164,7 +164,7 @@
   }
 
   .chip {
-    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted;
+    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted;
   }
 
   .link-underline {
