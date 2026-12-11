@@ -39,10 +39,10 @@ export default function Home() {
               <br />
               Science<span className="text-gold">.</span>
             </h1>
-            <p className="mt-4 font-mono text-[13.5px] uppercase tracking-[0.22em] text-muted">
+            <p className="mt-4 font-mono text-[15px] uppercase tracking-[0.22em] text-muted">
               Digital library · Lab hub · Semester {profile.semester}
             </p>
-            <p className="mt-6 max-w-xl text-[17.5px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-xl text-[19px] leading-relaxed text-muted">
               One workspace for the whole semester: {subjects.length} subjects, ten lecture modules,
               sixteen lab experiments and a Python runtime that works without installing anything.
             </p>
@@ -56,7 +56,7 @@ export default function Home() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <span className="label">Target role</span>
-              <span className="font-mono text-[14px] uppercase tracking-[0.12em]">
+              <span className="font-mono text-[15.5px] uppercase tracking-[0.12em]">
                 {role ? role.title : 'Not selected yet'}
               </span>
               <Link to="/careers" className="label link-underline hover:text-ink">
@@ -89,7 +89,7 @@ export default function Home() {
                 ].map(([term, value]) => (
                   <div key={term} className="flex items-baseline justify-between gap-4 px-5 py-3">
                     <dt className="label shrink-0">{term}</dt>
-                    <dd className="text-right text-[15px] leading-snug">{value}</dd>
+                    <dd className="text-right text-[16.5px] leading-snug">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -101,7 +101,7 @@ export default function Home() {
                   </span>
                 </div>
                 <Progress value={overall} className="mt-3" tone="accent" />
-                <p className="mt-2 text-[14.5px] text-muted">
+                <p className="mt-2 text-[16px] text-muted">
                   {doneCount} of {totalCount} modules and labs complete · saved in this browser
                 </p>
               </div>
@@ -129,7 +129,7 @@ export default function Home() {
                 <div className="mt-2 font-heading text-[clamp(1.7rem,3.2vw,2.4rem)] font-bold leading-none tabular-nums">
                   {value}
                 </div>
-                <div className="mt-2 text-[14.5px] leading-snug text-muted">{note}</div>
+                <div className="mt-2 text-[16px] leading-snug text-muted">{note}</div>
               </div>
             ))}
           </div>
@@ -156,7 +156,7 @@ export default function Home() {
                   to="/modules"
                   className="group grid items-center gap-x-6 gap-y-4 border-b border-line py-5 transition-colors md:grid-cols-12"
                 >
-                  <div className="font-mono text-[13px] uppercase tracking-[0.12em] text-muted md:col-span-2">
+                  <div className="font-mono text-[14.5px] uppercase tracking-[0.12em] text-muted md:col-span-2">
                     {subject.code}
                   </div>
                   <div className="md:col-span-4">
@@ -172,19 +172,19 @@ export default function Home() {
                       <span className="label">
                         Modules {p.moduleDone}/{subject.modules.length}
                       </span>
-                      <span className="font-mono text-[13px] tabular-nums text-muted">{p.modulePct}%</span>
+                      <span className="font-mono text-[14.5px] tabular-nums text-muted">{p.modulePct}%</span>
                     </div>
                     <Progress value={p.modulePct} className="mt-1.5" />
                     <div className="mt-2.5 flex items-baseline justify-between">
                       <span className="label">
                         Labs {p.labDone}/{subject.labs.length}
                       </span>
-                      <span className="font-mono text-[13px] tabular-nums text-muted">{p.labPct}%</span>
+                      <span className="font-mono text-[14.5px] tabular-nums text-muted">{p.labPct}%</span>
                     </div>
                     <Progress value={p.labPct} className="mt-1.5" tone="accent" />
                   </div>
                   <div className="flex justify-end md:col-span-1">
-                    <span className="font-mono text-[14.5px] text-muted transition-colors group-hover:text-ink">
+                    <span className="font-mono text-[16px] text-muted transition-colors group-hover:text-ink">
                       →
                     </span>
                   </div>
@@ -203,11 +203,11 @@ export default function Home() {
                 <span className="chip">WebAssembly</span>
               </div>
               <h3 className="mt-4 font-heading text-xl font-bold uppercase">Pyodide playground</h3>
-              <p className="mt-2 text-[15.5px] leading-relaxed text-muted">
+              <p className="mt-2 text-[17px] leading-relaxed text-muted">
                 Run real Python in the browser tab. NumPy, pandas, matplotlib and scikit-learn are
                 fetched the first time your code needs them.
               </p>
-              <ul className="mt-4 space-y-1.5 text-[15px] text-muted">
+              <ul className="mt-4 space-y-1.5 text-[16.5px] text-muted">
                 <li>— NumPy, pandas, SciPy</li>
                 <li>— Matplotlib figures rendered inline</li>
                 <li>— Scikit-learn models and metrics</li>
@@ -222,11 +222,11 @@ export default function Home() {
                 <span className="chip">YAML</span>
               </div>
               <h3 className="mt-4 font-heading text-xl font-bold uppercase">Manifest sandbox</h3>
-              <p className="mt-2 text-[15.5px] leading-relaxed text-muted">
+              <p className="mt-2 text-[17px] leading-relaxed text-muted">
                 Validate Kubernetes, Compose and GitHub Actions manifests, then read the parsed
                 document as JSON with errors pinned to a line.
               </p>
-              <ul className="mt-4 space-y-1.5 text-[15px] text-muted">
+              <ul className="mt-4 space-y-1.5 text-[16.5px] text-muted">
                 <li>— Kubernetes Deployment &amp; Service</li>
                 <li>— Docker Compose stack</li>
                 <li>— GitHub Actions workflow</li>
@@ -244,10 +244,10 @@ export default function Home() {
             {role ? (
               <>
                 <h3 className="mt-3 font-heading text-2xl font-bold uppercase">{role.title}</h3>
-                <p className="mt-1 font-mono text-[13px] uppercase tracking-[0.12em] text-muted">
+                <p className="mt-1 font-mono text-[14.5px] uppercase tracking-[0.12em] text-muted">
                   {role.salary}
                 </p>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{role.tagline}</p>
+                <p className="mt-3 text-[17px] leading-relaxed text-muted">{role.tagline}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {role.skills.slice(0, 4).map((skill) => (
                     <span key={skill} className="chip">
@@ -262,7 +262,7 @@ export default function Home() {
             ) : (
               <>
                 <h3 className="mt-3 font-heading text-2xl font-bold uppercase">Pick a target role</h3>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
+                <p className="mt-3 text-[17px] leading-relaxed text-muted">
                   Choosing a role personalises hackathon recommendations and unlocks a six-month
                   roadmap with milestones.
                 </p>
@@ -288,18 +288,18 @@ export default function Home() {
             <h3 className="mt-3 font-heading text-xl font-bold uppercase leading-tight">
               {nextHack.name}
             </h3>
-            <p className="mt-1 font-mono text-[13px] uppercase tracking-[0.12em] text-muted">
+            <p className="mt-1 font-mono text-[14.5px] uppercase tracking-[0.12em] text-muted">
               {nextHack.org}
             </p>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{nextHack.blurb}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted">{nextHack.blurb}</p>
             <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
               <div>
                 <dt className="label">Starts</dt>
-                <dd className="mt-1 text-[15px]">{fmtDate(nextHack.date)}</dd>
+                <dd className="mt-1 text-[16.5px]">{fmtDate(nextHack.date)}</dd>
               </div>
               <div>
                 <dt className="label">Prize</dt>
-                <dd className="mt-1 text-[15px]">{nextHack.prize}</dd>
+                <dd className="mt-1 text-[16.5px]">{nextHack.prize}</dd>
               </div>
             </dl>
             <Link to="/hackathons" className="btn btn-outline btn-sm mt-5">
@@ -327,7 +327,7 @@ export default function Home() {
               <div key={label} className="bg-paper px-5 py-6">
                 <div className="label">{label}</div>
                 <div className="mt-2 font-heading text-2xl font-bold">{value}</div>
-                <div className="mt-1 text-[14.5px] text-muted">{note}</div>
+                <div className="mt-1 text-[16px] text-muted">{note}</div>
               </div>
             ))}
           </div>

@@ -15,6 +15,7 @@ export const defaultProfile = {
   university: 'Mohan Babu University',
   phone: '',
   year: 'Third year',
+  photo: '',
   email: '24102a030104@mbu.ac.in',
   linkedin: '',
   instagram: '',

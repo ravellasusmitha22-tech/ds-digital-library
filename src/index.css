@@ -63,9 +63,9 @@
     background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 500;
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -109,7 +109,7 @@
   }
 
   .label {
-    @apply font-mono text-[13px] uppercase tracking-[0.11em] text-muted;
+    @apply font-mono text-[14px] uppercase tracking-[0.1em] text-muted;
   }
 
   .display {
@@ -139,7 +139,7 @@
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[14px] uppercase tracking-[0.11em] transition-colors duration-150 select-none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[15px] uppercase tracking-[0.1em] transition-colors duration-150 select-none;
   }
 
   .btn:hover {
@@ -159,15 +159,15 @@
   }
 
   .btn-sm {
-    @apply px-3 py-2 text-[12.5px];
+    @apply px-3 py-2 text-[13.5px];
   }
 
   .field {
-    @apply w-full border border-line bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-gold;
+    @apply w-full border border-line bg-paper px-3 py-2.5 text-lg outline-none transition-colors focus:border-gold;
   }
 
   .chip {
-    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[13px] uppercase tracking-[0.08em] text-muted;
+    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[14px] uppercase tracking-[0.07em] text-muted;
   }
 
   .link-underline {

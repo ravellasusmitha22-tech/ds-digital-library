@@ -13,7 +13,7 @@ export default function Subjects() {
       title="Subjects"
       intro="Two courses this semester. Each pairs ten weeks of lecture material with a lab directory you can run in the browser."
       aside={
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] uppercase tracking-[0.1em] text-muted">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[14.5px] uppercase tracking-[0.1em] text-muted">
           <span>Semester {profile.semester}</span>
           <span>Section {profile.section}</span>
           <span>7 credits</span>
@@ -41,13 +41,13 @@ export default function Subjects() {
               </div>
 
               <div className="flex-1 px-5 py-5">
-                <p className="text-[15.5px] leading-relaxed text-muted">{subject.summary}</p>
+                <p className="text-[17px] leading-relaxed text-muted">{subject.summary}</p>
 
                 <div className="mt-5 space-y-3">
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="label">Modules</span>
-                      <span className="font-mono text-[13px] tabular-nums text-muted">
+                      <span className="font-mono text-[14.5px] tabular-nums text-muted">
                         {p.moduleDone}/{subject.modules.length}
                       </span>
                     </div>
@@ -56,7 +56,7 @@ export default function Subjects() {
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="label">Lab experiments</span>
-                      <span className="font-mono text-[13px] tabular-nums text-muted">
+                      <span className="font-mono text-[14.5px] tabular-nums text-muted">
                         {p.labDone}/{subject.labs.length}
                       </span>
                     </div>
@@ -73,13 +73,13 @@ export default function Subjects() {
                         className="flex items-start gap-3 border-b border-line py-2 last:border-0"
                       >
                         <span
-                          className={`font-mono text-[13px] ${
+                          className={`font-mono text-[14.5px] ${
                             isDone(module.id) ? 'text-accent' : 'text-muted'
                           }`}
                         >
                           {String(module.n).padStart(2, '0')}
                         </span>
-                        <span className="flex-1 text-[15px] leading-snug">{module.title}</span>
+                        <span className="flex-1 text-[16.5px] leading-snug">{module.title}</span>
                         <span className="label shrink-0">{module.lectures}L</span>
                       </li>
                     ))}
@@ -90,13 +90,13 @@ export default function Subjects() {
               <div className="grid grid-cols-2 gap-px border-t border-line bg-line">
                 <Link
                   to="/modules"
-                  className="bg-paper px-5 py-3 text-center font-mono text-[13px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
+                  className="bg-paper px-5 py-3 text-center font-mono text-[14.5px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
                 >
                   Read modules
                 </Link>
                 <Link
                   to="/labs"
-                  className="bg-paper px-5 py-3 text-center font-mono text-[13px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
+                  className="bg-paper px-5 py-3 text-center font-mono text-[14.5px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
                 >
                   Open labs
                 </Link>
@@ -117,11 +117,11 @@ export default function Subjects() {
           ].map(([label, value]) => (
             <div key={label} className="bg-paper px-5 py-5">
               <div className="label">{label}</div>
-              <div className="mt-2 text-[15.5px] leading-snug">{value}</div>
+              <div className="mt-2 text-[17px] leading-snug">{value}</div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[14.5px] text-muted">
+        <p className="mt-4 text-[16px] text-muted">
           Edit these details on the{' '}
           <Link to="/id" className="link-underline">
             ID card

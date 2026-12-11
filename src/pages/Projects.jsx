@@ -20,7 +20,7 @@ export default function Projects() {
       title="Projects"
       intro="Eight scoped builds that map onto the syllabus and onto a hiring conversation. Each one names the deliverable, not just the idea."
       aside={
-        <p className="mt-4 text-[14.5px] leading-relaxed">
+        <p className="mt-4 text-[16px] leading-relaxed">
           Pick one per month and finish it. A finished small project beats five abandoned ambitious
           ones.
         </p>
@@ -33,7 +33,7 @@ export default function Projects() {
               key={item}
               type="button"
               onClick={() => setLevel(item)}
-              className={`cursor-pointer border px-3 py-2 font-mono text-[13px] uppercase tracking-[0.1em] transition-colors ${
+              className={`cursor-pointer border px-3 py-2 font-mono text-[14.5px] uppercase tracking-[0.1em] transition-colors ${
                 level === item
                   ? 'border-ink bg-ink text-paper'
                   : 'border-line text-muted hover:border-line-strong hover:text-ink'
@@ -63,7 +63,7 @@ export default function Projects() {
               </span>
             </div>
 
-            <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{project.summary}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted">{project.summary}</p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
@@ -75,16 +75,16 @@ export default function Projects() {
 
             <div className="mt-4 border-l border-line pl-3">
               <div className="label">Deliverable</div>
-              <p className="mt-1 text-[14.5px] leading-relaxed">{project.deliverable}</p>
+              <p className="mt-1 text-[16px] leading-relaxed">{project.deliverable}</p>
             </div>
 
             <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 [margin-top:1.25rem]">
-              <span className="font-mono text-[13.5px] uppercase tracking-[0.1em] text-muted">
+              <span className="font-mono text-[15px] uppercase tracking-[0.1em] text-muted">
                 {project.level} · {project.status}
               </span>
               <Link
                 to="/skills"
-                className="font-mono text-[13.5px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
+                className="font-mono text-[15px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
               >
                 Skills needed ↗
               </Link>
@@ -100,9 +100,9 @@ export default function Projects() {
           ['03', 'Ship it', 'A deployed link beats a screenshot, even if the traffic is only you.'],
         ].map(([n, title, body]) => (
           <div key={n}>
-            <span className="font-mono text-[13px] text-accent">{n}</span>
+            <span className="font-mono text-[14.5px] text-accent">{n}</span>
             <h3 className="mt-2 font-heading text-base font-bold uppercase">{title}</h3>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{body}</p>
+            <p className="mt-1.5 text-[16px] leading-relaxed text-muted">{body}</p>
           </div>
         ))}
       </div>

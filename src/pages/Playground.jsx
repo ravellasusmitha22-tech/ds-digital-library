@@ -262,7 +262,7 @@ function PythonPanel() {
           <select
             value={sample}
             onChange={(event) => pickSample(event.target.value)}
-            className="field w-auto py-1.5 text-[14.5px]"
+            className="field w-auto py-1.5 text-[16px]"
           >
             {Object.entries(PY_SAMPLES).map(([key, value]) => (
               <option key={key} value={key}>
@@ -285,7 +285,7 @@ function PythonPanel() {
         <div className="flex min-h-[320px] flex-col border border-line">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="label">Output</span>
-            <span className="flex items-center gap-2 font-mono text-[13.5px] uppercase tracking-[0.1em] text-muted">
+            <span className="flex items-center gap-2 font-mono text-[15px] uppercase tracking-[0.1em] text-muted">
               <span
                 className={`h-1.5 w-1.5 ${
                   busy ? 'animate-pulse bg-accent' : status === 'Finished' ? 'bg-ink' : 'bg-line-strong'
@@ -296,7 +296,7 @@ function PythonPanel() {
           </div>
           <div ref={outputRef} className="max-h-[420px] flex-1 overflow-auto p-4">
             {lines.length === 0 && figures.length === 0 ? (
-              <p className="font-mono text-[14.5px] leading-relaxed text-muted">
+              <p className="font-mono text-[16px] leading-relaxed text-muted">
                 {busy ? 'Loading the Python runtime…' : 'Run the code to see stdout, errors and plots.'}
               </p>
             ) : (
@@ -304,7 +304,7 @@ function PythonPanel() {
                 {lines.map((line, index) => (
                   <pre
                     key={index}
-                    className={`whitespace-pre-wrap font-mono text-[14.5px] leading-[1.65] ${
+                    className={`whitespace-pre-wrap font-mono text-[16px] leading-[1.65] ${
                       line.type === 'err' ? 'text-accent' : 'text-ink'
                     }`}
                   >
@@ -335,7 +335,7 @@ function PythonPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
         The first run downloads the Python runtime and any libraries your code imports, so it can take
         ten to thirty seconds on a slow connection. After that the session stays warm. Your code never
         leaves this browser.
@@ -395,7 +395,7 @@ function YamlPanel() {
           <select
             value={preset}
             onChange={(event) => pickPreset(event.target.value)}
-            className="field w-auto py-1.5 text-[14.5px]"
+            className="field w-auto py-1.5 text-[16px]"
           >
             {preset === 'custom' && <option value="custom">From lab</option>}
             {Object.entries(YAML_SAMPLES).map(([key, value]) => (
@@ -418,7 +418,7 @@ function YamlPanel() {
             onChange={(event) => setText(event.target.value)}
             spellCheck={false}
             aria-label="YAML manifest"
-            className="min-h-[420px] w-full resize-y border border-line bg-surface/50 p-4 font-mono text-[14.5px] leading-[1.7] outline-none focus:border-ink"
+            className="min-h-[420px] w-full resize-y border border-line bg-surface/50 p-4 font-mono text-[16px] leading-[1.7] outline-none focus:border-ink"
           />
         </div>
         <div className="flex min-h-[320px] flex-col border border-line">
@@ -430,17 +430,17 @@ function YamlPanel() {
           </div>
           <div className="max-h-[460px] overflow-auto p-4">
             {!result ? (
-              <p className="font-mono text-[14.5px] text-muted">Validate to see the parsed output.</p>
+              <p className="font-mono text-[16px] text-muted">Validate to see the parsed output.</p>
             ) : result.ok ? (
-              <pre className="font-mono text-[14.5px] leading-[1.65]">
+              <pre className="font-mono text-[16px] leading-[1.65]">
                 {JSON.stringify(result.docs.length === 1 ? result.docs[0] : result.docs, null, 2)}
               </pre>
             ) : (
               <div className="border-l-2 border-accent pl-3">
-                <p className="font-mono text-[14.5px] uppercase tracking-[0.1em] text-accent">
+                <p className="font-mono text-[16px] uppercase tracking-[0.1em] text-accent">
                   {result.line ? `Line ${result.line}, column ${result.column}` : 'Parse error'}
                 </p>
-                <p className="mt-2 font-mono text-[14.5px] leading-relaxed">{result.message}</p>
+                <p className="mt-2 font-mono text-[16px] leading-relaxed">{result.message}</p>
               </div>
             )}
           </div>
@@ -450,7 +450,7 @@ function YamlPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
         Structural validation only — this catches indentation, tabs and duplicate-key mistakes, not a
         cluster’s schema. Paste a manifest from the Cloud Computing labs to check it quickly.
       </p>

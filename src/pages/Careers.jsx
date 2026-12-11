@@ -18,7 +18,7 @@ export default function Careers() {
       title="Careers"
       intro="Four roles that this syllabus actually feeds into. Pick one as a target and the hackathon board, roadmap and project notes start pointing at the same place."
       aside={
-        <p className="mt-4 text-[14.5px] leading-relaxed">
+        <p className="mt-4 text-[16px] leading-relaxed">
           Salary bands are Indian market ranges for 2026 and move with city, company and portfolio.
         </p>
       }
@@ -39,12 +39,12 @@ export default function Careers() {
                   <h2 className="mt-2 font-heading text-xl font-bold uppercase leading-tight">
                     {career.title}
                   </h2>
-                  <p className="mt-1 text-[15px] text-muted">{career.tagline}</p>
+                  <p className="mt-1 text-[16.5px] text-muted">{career.tagline}</p>
                 </div>
                 {selected && <Chip tone="accent">Target</Chip>}
               </div>
 
-              <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{career.what}</p>
+              <p className="mt-4 text-[17px] leading-relaxed text-muted">{career.what}</p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {career.skills.map((skill) => (
@@ -57,17 +57,17 @@ export default function Careers() {
               <dl className="mt-5 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
                 <div>
                   <dt className="label">Typical range</dt>
-                  <dd className="mt-1 text-[14.5px] leading-snug">{career.salary}</dd>
+                  <dd className="mt-1 text-[16px] leading-snug">{career.salary}</dd>
                 </div>
                 <div>
                   <dt className="label">Tooling</dt>
-                  <dd className="mt-1 text-[14.5px] leading-snug">{career.tools.join(' · ')}</dd>
+                  <dd className="mt-1 text-[16px] leading-snug">{career.tools.join(' · ')}</dd>
                 </div>
               </dl>
 
               <div className="mt-4 border-l border-line pl-3">
                 <div className="label">Six-month focus</div>
-                <p className="mt-1 text-[14.5px] leading-relaxed">{career.sixMonth}</p>
+                <p className="mt-1 text-[16px] leading-relaxed">{career.sixMonth}</p>
               </div>
 
               <button
@@ -94,11 +94,11 @@ export default function Careers() {
                 <div key={phase.phase} className="bg-paper p-6">
                   <div className="flex items-baseline justify-between">
                     <span className="label">{phase.phase}</span>
-                    <span className="font-mono text-[13px] text-muted">●</span>
+                    <span className="font-mono text-[14.5px] text-muted">●</span>
                   </div>
                   <ul className="mt-3 space-y-2.5">
                     {phase.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-[15px] leading-snug">
+                      <li key={item} className="flex items-start gap-2.5 text-[16.5px] leading-snug">
                         <span className="mt-[6px] h-1 w-1 shrink-0 bg-accent" />
                         {item}
                       </li>
@@ -111,7 +111,7 @@ export default function Careers() {
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
               <div>
                 <div className="label">Events that fit this role</div>
-                <p className="mt-1 text-[15px] text-muted">
+                <p className="mt-1 text-[16.5px] text-muted">
                   {matching.length} on the board right now
                 </p>
               </div>
@@ -125,8 +125,8 @@ export default function Careers() {
                   key={hack.id}
                   className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line py-3"
                 >
-                  <span className="text-[15.5px]">{hack.name}</span>
-                  <span className="font-mono text-[13px] uppercase tracking-[0.1em] text-muted">
+                  <span className="text-[17px]">{hack.name}</span>
+                  <span className="font-mono text-[14.5px] uppercase tracking-[0.1em] text-muted">
                     {fmtDate(hack.date)} · {hack.mode}
                   </span>
                 </li>
@@ -135,7 +135,7 @@ export default function Careers() {
           </>
         ) : (
           <div className="mt-6 border border-line px-6 py-10 text-center">
-            <p className="text-[15.5px] leading-relaxed text-muted">
+            <p className="text-[17px] leading-relaxed text-muted">
               Choose a target role above to see a phase-by-phase plan, the matching hackathons, and
               personalised recommendations on the home page.
             </p>
@@ -162,7 +162,7 @@ export default function Careers() {
           ].map(([title, body]) => (
             <div key={title} className="border-t border-ink pt-4">
               <h3 className="font-heading text-base font-bold uppercase leading-snug">{title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">{body}</p>
+              <p className="mt-2 text-[16.5px] leading-relaxed text-muted">{body}</p>
             </div>
           ))}
         </div>

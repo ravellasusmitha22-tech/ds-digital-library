@@ -33,7 +33,7 @@ export default function CodeEditor({ value, onChange, onRun, rows = 16, ariaLabe
   return (
     <div className="flex overflow-hidden border border-line bg-surface/50">
       <div className="w-11 shrink-0 overflow-hidden border-r border-line bg-paper/40">
-        <div ref={gutterRef} className="py-3 pr-2 text-right font-mono text-[14.5px] leading-[1.65] text-muted">
+        <div ref={gutterRef} className="py-3 pr-2 text-right font-mono text-[16px] leading-[1.65] text-muted">
           {Array.from({ length: lineCount }, (_, i) => (
             <div key={i}>{i + 1}</div>
           ))}
@@ -48,7 +48,7 @@ export default function CodeEditor({ value, onChange, onRun, rows = 16, ariaLabe
         spellCheck={false}
         aria-label={ariaLabel}
         wrap="off"
-        className="min-h-[280px] w-full resize-y bg-transparent px-4 py-3 font-mono text-[15px] leading-[1.65] outline-none"
+        className="min-h-[280px] w-full resize-y bg-transparent px-4 py-3 font-mono text-[16.5px] leading-[1.65] outline-none"
       />
     </div>
   )
