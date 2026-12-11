@@ -19,6 +19,8 @@ function openFromDisk() {
   }
 }
 
+// GitHub Pages builds dist/ through .github/workflows/deploy.yml;
+// the relative base keeps that build portable under /<repo>/ as well as at a domain root.
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss(), openFromDisk()],
