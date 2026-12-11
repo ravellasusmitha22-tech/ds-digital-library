@@ -5,14 +5,14 @@ export function Page({ n, eyebrow, title, intro, children, aside }) {
     <div className="wrap print-plain">
       <header className="border-b border-line pb-8 pt-10 md:pb-10 md:pt-14">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[12px] tracking-[0.18em] text-accent">{n}</span>
+          <span className="font-mono text-[13.5px] tracking-[0.18em] text-accent">{n}</span>
           <span className="h-px w-8 bg-gold" />
           <span className="label">{eyebrow}</span>
         </div>
         <div className="mt-6 grid items-end gap-6 md:grid-cols-12">
           <h1 className="display text-[clamp(2rem,4.6vw,3.6rem)] md:col-span-7">{title}</h1>
           <div className="md:col-span-5">
-            <p className="max-w-prose text-[15.5px] leading-relaxed text-muted">{intro}</p>
+            <p className="max-w-prose text-[17px] leading-relaxed text-muted">{intro}</p>
             {aside}
           </div>
         </div>
@@ -44,7 +44,7 @@ export function Stat({ label, value, note, className = '' }) {
       <div className="mt-2 font-heading text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold leading-none tabular-nums">
         {value}
       </div>
-      {note && <div className="mt-2 text-[13px] leading-snug text-muted">{note}</div>}
+      {note && <div className="mt-2 text-[14.5px] leading-snug text-muted">{note}</div>}
     </div>
   )
 }
@@ -77,7 +77,7 @@ export function Chip({ children, tone = 'default', className = '' }) {
   }
   return (
     <span
-      className={`inline-flex items-center border px-2 py-[3px] font-mono text-[11.5px] uppercase tracking-[0.1em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center border px-2 py-[3px] font-mono text-[13px] uppercase tracking-[0.1em] ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -93,7 +93,7 @@ export function DoneButton({ done, onClick, label = 'Mark complete' }) {
       className="group inline-flex cursor-pointer items-center gap-2 text-left"
     >
       <span
-        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center border text-[11.5px] transition-colors ${
+        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center border text-[13px] transition-colors ${
           done ? 'border-accent bg-accent text-accent-ink' : 'border-line-strong group-hover:border-ink'
         }`}
       >
@@ -116,13 +116,13 @@ export function Tabs({ tabs, value, onChange, className = '' }) {
             key={tab.id}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`relative -mb-px cursor-pointer pb-3 font-mono text-[12.5px] uppercase tracking-[0.12em] transition-colors ${
+            className={`relative -mb-px cursor-pointer pb-3 font-mono text-[14px] uppercase tracking-[0.12em] transition-colors ${
               active ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
           >
             {tab.label}
             {tab.count !== undefined && (
-              <span className={`ml-1.5 text-[11.5px] ${active ? 'text-accent' : 'text-muted'}`}>
+              <span className={`ml-1.5 text-[13px] ${active ? 'text-accent' : 'text-muted'}`}>
                 {tab.count}
               </span>
             )}
@@ -170,7 +170,7 @@ export function Modal({ open, onClose, title, subtitle, children, wide = false }
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 cursor-pointer p-1 font-mono text-xs uppercase tracking-widest text-muted hover:text-ink"
+            className="-mr-1 cursor-pointer p-1 font-mono text-sm uppercase tracking-widest text-muted hover:text-ink"
             aria-label="Close"
           >
             ✕

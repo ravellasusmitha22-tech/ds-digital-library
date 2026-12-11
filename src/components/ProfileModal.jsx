@@ -34,7 +34,7 @@ export default function ProfileModal({ open, onClose }) {
   return (
     <Modal open={open} onClose={onClose} title="Student details" subtitle="Profile">
       <form onSubmit={save} className="space-y-4">
-        <p className="text-[13.5px] leading-relaxed text-muted">
+        <p className="text-[15px] leading-relaxed text-muted">
           These values appear on the home record, the ID card and the footer. They are saved in this
           browser only.
         </p>
