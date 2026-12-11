@@ -21,6 +21,26 @@ const EMBERS = [
   { left: 23, top: 68, size: 2, dur: 38, delay: 1, sway: -18 },
 ]
 
+// Bright stars twinkle at fixed points in the deep sky.
+const TWINKLES = [
+  { left: 8, top: 18, size: 3, dur: 5.5, delay: 0 },
+  { left: 15, top: 62, size: 2, dur: 7, delay: 1.2 },
+  { left: 22, top: 34, size: 4, dur: 6.2, delay: 2.4 },
+  { left: 29, top: 78, size: 2.5, dur: 8, delay: 0.8 },
+  { left: 36, top: 12, size: 3, dur: 6.8, delay: 3.1 },
+  { left: 43, top: 56, size: 2, dur: 5.2, delay: 1.9 },
+  { left: 50, top: 26, size: 4.5, dur: 7.4, delay: 0.4 },
+  { left: 57, top: 70, size: 2.5, dur: 6.6, delay: 2.8 },
+  { left: 64, top: 40, size: 3, dur: 5.8, delay: 1.1 },
+  { left: 71, top: 16, size: 2, dur: 8.2, delay: 3.6 },
+  { left: 78, top: 58, size: 4, dur: 6.4, delay: 0.9 },
+  { left: 85, top: 30, size: 2.5, dur: 7.2, delay: 2.2 },
+  { left: 92, top: 74, size: 3, dur: 5.4, delay: 1.6 },
+  { left: 47, top: 88, size: 2, dur: 6.9, delay: 3.4 },
+  { left: 12, top: 42, size: 2, dur: 7.6, delay: 2.9 },
+  { left: 68, top: 86, size: 3.5, dur: 6.1, delay: 4.2 },
+]
+
 export default function MagicBackground() {
   const stage = useRef(null)
 
@@ -77,6 +97,20 @@ export default function MagicBackground() {
 
       <div className="magic-layer" data-depth="0.04">
         <div className="magic-stars" />
+        {TWINKLES.map((star, index) => (
+          <span
+            key={`t-${index}`}
+            className="twinkle"
+            style={{
+              left: `${star.left}%`,
+              top: `${star.top}%`,
+              width: `${star.size}px`,
+              height: `${star.size}px`,
+              animationDuration: `${star.dur}s`,
+              animationDelay: `${star.delay}s`,
+            }}
+          />
+        ))}
       </div>
 
       <div className="magic-layer" data-depth="0.08">
