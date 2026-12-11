@@ -3,30 +3,32 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #f4ead6;
-  --surface: #ebdfc5;
-  --ink: #211710;
-  --muted: #5f4d37;
-  --line: #d9c7a3;
-  --line-strong: #b8a178;
-  --accent: #7b1b1b;
-  --accent-ink: #f8eeda;
-  --accent-2: #a8842f;
-  --gold: #a8842f;
+  --paper: #eef3fb;
+  --surface: #e2eaf7;
+  --ink: #0d1730;
+  --muted: #45577a;
+  --line: #cbd8ea;
+  --line-strong: #9cb0cf;
+  --accent: #1f4f9e;
+  --accent-ink: #f4f8ff;
+  --accent-2: #6b4bb0;
+  --gold: #8a6a1c;
+  --star: #2f4a7a;
   color-scheme: light;
 }
 
 .dark {
-  --paper: #12100c;
-  --surface: #1b1711;
-  --ink: #efe3c9;
-  --muted: #b6a78b;
-  --line: #2d2719;
-  --line-strong: #463c28;
-  --accent: #d3ad55;
-  --accent-ink: #171207;
-  --accent-2: #b8543f;
-  --gold: #d3ad55;
+  --paper: #070b16;
+  --surface: #0e1626;
+  --ink: #e7eefc;
+  --muted: #9db0d0;
+  --line: #1c2940;
+  --line-strong: #33486e;
+  --accent: #9cc3ff;
+  --accent-ink: #06101f;
+  --accent-2: #c7b4ff;
+  --gold: #dcc287;
+  --star: #dbe8ff;
   color-scheme: dark;
 }
 
@@ -55,9 +57,9 @@
   body {
     background-color: var(--paper);
     background-image:
-      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%),
-      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
-      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 65%);
+      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%);
     background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-sans);
@@ -69,13 +71,13 @@
 
   .dark body {
     background-image:
-      radial-gradient(1.2px 1.2px at 34px 48px, rgba(247, 232, 190, 0.55), transparent),
-      radial-gradient(1px 1px at 168px 122px, rgba(230, 214, 170, 0.4), transparent),
-      radial-gradient(1.6px 1.6px at 286px 62px, rgba(255, 244, 208, 0.6), transparent),
-      radial-gradient(1px 1px at 92px 196px, rgba(214, 196, 150, 0.35), transparent),
-      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 62%),
-      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
-      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 65%);
+      radial-gradient(1.2px 1.2px at 34px 48px, rgba(224, 236, 255, 0.6), transparent),
+      radial-gradient(1px 1px at 168px 122px, rgba(198, 218, 255, 0.45), transparent),
+      radial-gradient(1.6px 1.6px at 286px 62px, rgba(255, 255, 255, 0.65), transparent),
+      radial-gradient(1px 1px at 92px 196px, rgba(178, 202, 245, 0.4), transparent),
+      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+      radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%);
     background-size: 340px 240px, 340px 240px, 340px 240px, 340px 240px, auto, auto, auto;
     background-attachment: fixed;
   }
@@ -212,10 +214,10 @@
   height: 100%;
   opacity: 0.16;
   background-image:
-    radial-gradient(1px 1px at 24px 38px, color-mix(in srgb, var(--gold) 70%, transparent), transparent),
-    radial-gradient(1.4px 1.4px at 132px 96px, color-mix(in srgb, var(--gold) 55%, transparent), transparent),
-    radial-gradient(1px 1px at 210px 176px, color-mix(in srgb, var(--ink) 35%, transparent), transparent),
-    radial-gradient(1.6px 1.6px at 60px 214px, color-mix(in srgb, var(--gold) 60%, transparent), transparent);
+    radial-gradient(1px 1px at 24px 38px, color-mix(in srgb, var(--star) 70%, transparent), transparent),
+    radial-gradient(1.4px 1.4px at 132px 96px, color-mix(in srgb, var(--star) 55%, transparent), transparent),
+    radial-gradient(1px 1px at 210px 176px, color-mix(in srgb, var(--gold) 45%, transparent), transparent),
+    radial-gradient(1.6px 1.6px at 60px 214px, color-mix(in srgb, var(--star) 60%, transparent), transparent);
   background-size: 280px 250px;
   animation: magic-drift 110s linear infinite alternate;
 }
@@ -236,7 +238,7 @@
   top: -14%;
   width: 48vw;
   height: 48vw;
-  background: radial-gradient(circle at 42% 42%, color-mix(in srgb, var(--gold) 38%, transparent), transparent 68%);
+  background: radial-gradient(circle at 42% 42%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 68%);
   opacity: 0.55;
 }
 
@@ -245,7 +247,7 @@
   top: 18%;
   width: 40vw;
   height: 40vw;
-  background: radial-gradient(circle at 55% 45%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%);
+  background: radial-gradient(circle at 55% 45%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 70%);
   opacity: 0.45;
 }
 
@@ -254,7 +256,7 @@
   bottom: -22%;
   width: 52vw;
   height: 52vw;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 30%, transparent), transparent 70%);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%);
   opacity: 0.4;
 }
 
@@ -269,8 +271,8 @@
 .ember {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, #ffe7ad 0%, rgba(222, 180, 96, 0.7) 45%, rgba(222, 180, 96, 0) 72%);
-  box-shadow: 0 0 12px 2px rgba(226, 186, 104, 0.4);
+  background: radial-gradient(circle, #f2f7ff 0%, rgba(160, 198, 255, 0.7) 45%, rgba(160, 198, 255, 0) 72%);
+  box-shadow: 0 0 12px 2px rgba(168, 204, 255, 0.4);
   opacity: 0;
   animation-name: ember-rise;
   animation-timing-function: linear;

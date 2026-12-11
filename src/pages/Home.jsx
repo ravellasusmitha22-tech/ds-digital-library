@@ -83,6 +83,8 @@ export default function Home() {
                   ['Roll no', profile.roll],
                   ['Programme', profile.program],
                   ['Section', profile.section],
+                  ['Year', profile.year],
+                  ['Phone', profile.phone || 'Not set'],
                   ['Faculty', profile.faculty],
                 ].map(([term, value]) => (
                   <div key={term} className="flex items-baseline justify-between gap-4 px-5 py-3">

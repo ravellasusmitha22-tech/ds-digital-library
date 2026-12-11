@@ -11,6 +11,8 @@ const FIELDS = [
   { key: 'semester', label: 'Semester' },
   { key: 'faculty', label: 'Faculty' },
   { key: 'university', label: 'University' },
+  { key: 'phone', label: 'Phone' },
+  { key: 'year', label: 'Year' },
 ]
 
 export default function ProfileModal({ open, onClose }) {
@@ -53,7 +55,7 @@ export default function ProfileModal({ open, onClose }) {
           <span className="label">Email</span>
           <input className="field mt-1.5" value={draft.email || ''} onChange={set('email')} autoComplete="off" />
         </label>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-3">
           <label className="block">
             <span className="label">LinkedIn</span>
             <input className="field mt-1.5" value={draft.linkedin || ''} onChange={set('linkedin')} autoComplete="off" />
@@ -61,6 +63,15 @@ export default function ProfileModal({ open, onClose }) {
           <label className="block">
             <span className="label">GitHub</span>
             <input className="field mt-1.5" value={draft.github || ''} onChange={set('github')} autoComplete="off" />
+          </label>
+          <label className="block">
+            <span className="label">Instagram</span>
+            <input
+              className="field mt-1.5"
+              value={draft.instagram || ''}
+              onChange={set('instagram')}
+              autoComplete="off"
+            />
           </label>
         </div>
         <label className="block">

@@ -86,10 +86,18 @@ export default function IdCard() {
               <dd className="mt-1 text-[12.5px] leading-snug">{profile.program}</dd>
             </div>
             <div>
+              <dt className="label">Year</dt>
+              <dd className="mt-1 text-[12.5px] leading-snug">{profile.year}</dd>
+            </div>
+            <div>
               <dt className="label">Section / Semester</dt>
               <dd className="mt-1 text-[12.5px] leading-snug">
                 {profile.section} / {profile.semester}
               </dd>
+            </div>
+            <div>
+              <dt className="label">Phone</dt>
+              <dd className="mt-1 text-[12.5px] leading-snug">{profile.phone || 'Not set'}</dd>
             </div>
             <div className="col-span-2">
               <dt className="label">Subject</dt>

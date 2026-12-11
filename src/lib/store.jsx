@@ -13,8 +13,11 @@ export const defaultProfile = {
   semester: '6',
   faculty: 'S. Bosubabu, Assistant Professor',
   university: 'Mohan Babu University',
+  phone: '',
+  year: 'Third year',
   email: '24102a030104@mbu.ac.in',
   linkedin: '',
+  instagram: '',
   github: 'https://github.com/ravellasusmitha22-tech',
   bio: 'Second-year Data Science undergraduate building a public record of the work — modules, lab notebooks, and the projects that connect them to a job.',
 }

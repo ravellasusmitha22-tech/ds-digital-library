@@ -45,6 +45,8 @@ export default function About() {
               ['Programme', profile.program],
               ['Department', profile.dept],
               ['Semester', profile.semester],
+              ['Year', profile.year],
+              ['Phone', profile.phone || '—'],
               ['Faculty', profile.faculty],
               ['University', profile.university],
             ].map(([label, value]) => (
@@ -90,6 +92,7 @@ export default function About() {
               {[
                 ['LinkedIn', profile.linkedin],
                 ['GitHub', profile.github],
+                ['Instagram', profile.instagram],
                 ['Email', profile.email ? `mailto:${profile.email}` : ''],
               ].map(([label, href]) => (
                 <li key={label} className="border-b border-line">
