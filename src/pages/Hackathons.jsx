@@ -27,11 +27,11 @@ export default function Hackathons() {
       intro="A curated calendar across national, campus and online events. Filter by role to see the ones that match the job you are aiming at."
       aside={
         targetRole ? (
-          <p className="mt-4 border-l-2 border-accent pl-3 text-[12px] leading-relaxed">
+          <p className="mt-4 border-l-2 border-accent pl-3 text-[13px] leading-relaxed">
             Highlighting events for your target role: <strong>{targetRole}</strong>
           </p>
         ) : (
-          <p className="mt-4 text-[12px] leading-relaxed">
+          <p className="mt-4 text-[13px] leading-relaxed">
             <Link to="/careers" className="link-underline">
               Set a target role
             </Link>{' '}
@@ -46,7 +46,7 @@ export default function Hackathons() {
             key={role}
             type="button"
             onClick={() => setRoleFilter(role)}
-            className={`cursor-pointer border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em] transition-colors ${
+            className={`cursor-pointer border px-3 py-2 font-mono text-[11.5px] uppercase tracking-[0.1em] transition-colors ${
               roleFilter === role
                 ? 'border-ink bg-ink text-paper'
                 : 'border-line text-muted hover:border-line-strong hover:text-ink'
@@ -75,14 +75,14 @@ export default function Hackathons() {
                   <Chip>{hack.mode}</Chip>
                   {recommended && <Chip tone="accent">For you</Chip>}
                 </div>
-                <span className="font-mono text-[10px] text-muted">{fmtDate(hack.date)}</span>
+                <span className="font-mono text-[11.5px] text-muted">{fmtDate(hack.date)}</span>
               </div>
 
               <h2 className="mt-4 font-heading text-xl font-bold uppercase leading-tight">{hack.name}</h2>
-              <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
                 {hack.org}
               </p>
-              <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted">{hack.blurb}</p>
+              <p className="mt-3 flex-1 text-[14px] leading-relaxed text-muted">{hack.blurb}</p>
 
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {hack.tags.map((tag) => (
@@ -95,16 +95,16 @@ export default function Hackathons() {
               <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
                 <div>
                   <dt className="label">Prize</dt>
-                  <dd className="mt-1 text-[12px] leading-snug">{hack.prize}</dd>
+                  <dd className="mt-1 text-[13px] leading-snug">{hack.prize}</dd>
                 </div>
                 <div>
                   <dt className="label">Deadline</dt>
-                  <dd className="mt-1 text-[12px] leading-snug">{fmtDate(hack.deadline)}</dd>
+                  <dd className="mt-1 text-[13px] leading-snug">{fmtDate(hack.deadline)}</dd>
                 </div>
               </dl>
 
               <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">
+                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
                   {hack.location}
                 </span>
                 <a
@@ -122,12 +122,12 @@ export default function Hackathons() {
       </div>
 
       {list.length === 0 && (
-        <p className="border border-line px-5 py-8 text-center text-[13px] text-muted">
+        <p className="border border-line px-5 py-8 text-center text-[14px] text-muted">
           No events match that filter yet.
         </p>
       )}
 
-      <p className="mt-8 max-w-2xl text-[11.5px] leading-relaxed text-muted">
+      <p className="mt-8 max-w-2xl text-[13px] leading-relaxed text-muted">
         Dates are indicative and move each cycle — always confirm on the official page before
         forming a team.
       </p>

@@ -50,7 +50,7 @@ export default function Modules() {
         <div className="mt-4">
           <div className="flex items-baseline justify-between">
             <span className="label">{subject.name} progress</span>
-            <span className="font-mono text-[11px] tabular-nums">{progress.pct}%</span>
+            <span className="font-mono text-[12.5px] tabular-nums">{progress.pct}%</span>
           </div>
           <Progress value={progress.pct} className="mt-2" tone="accent" />
         </div>
@@ -82,16 +82,16 @@ export default function Modules() {
                     }`}
                   >
                     <span
-                      className={`font-mono text-[10px] leading-5 ${
+                      className={`font-mono text-[11.5px] leading-5 ${
                         isActive ? 'text-accent' : 'text-muted'
                       }`}
                     >
                       {String(module.n).padStart(2, '0')}
                     </span>
                     <span className="flex-1">
-                      <span className="block text-[13px] font-medium leading-snug">{module.title}</span>
+                      <span className="block text-[14px] font-medium leading-snug">{module.title}</span>
                       <span
-                        className={`mt-1.5 block font-mono text-[10px] uppercase tracking-[0.1em] ${
+                        className={`mt-1.5 block font-mono text-[11.5px] uppercase tracking-[0.1em] ${
                           'text-muted'
                         }`}
                       >
@@ -127,11 +127,11 @@ export default function Modules() {
           </div>
 
           <h2 className="display mt-5 text-[clamp(1.5rem,3vw,2.1rem)] leading-[1.14]">{active.title}</h2>
-          <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-muted">{active.summary}</p>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{active.summary}</p>
 
           <div className="mt-6 border-l-2 border-accent pl-4">
             <div className="label">Learning outcome</div>
-            <p className="mt-1 text-[13px] leading-relaxed">{active.outcome}</p>
+            <p className="mt-1 text-[14px] leading-relaxed">{active.outcome}</p>
           </div>
 
           <div className="mt-8">
@@ -139,10 +139,10 @@ export default function Modules() {
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {active.topics.map((topic, index) => (
                 <li key={topic} className="flex items-start gap-3 border-b border-line py-2.5">
-                  <span className="font-mono text-[10px] text-muted">
+                  <span className="font-mono text-[11.5px] text-muted">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-[12.5px] leading-snug">{topic}</span>
+                  <span className="text-[13.5px] leading-snug">{topic}</span>
                 </li>
               ))}
             </ul>
@@ -205,11 +205,11 @@ export default function Modules() {
               <textarea
                 value={noteText}
                 onChange={(event) => setDraft(event.target.value)}
-                className="mt-4 min-h-[320px] w-full resize-y border border-line bg-surface/40 p-4 text-[13px] leading-[1.75] outline-none focus:border-ink"
+                className="mt-4 min-h-[320px] w-full resize-y border border-line bg-surface/40 p-4 text-[14px] leading-[1.75] outline-none focus:border-ink"
                 aria-label="Module notes"
               />
             ) : (
-              <div className="mt-4 space-y-3 text-[14px] leading-[1.8]">
+              <div className="mt-4 space-y-3 text-[15px] leading-[1.8]">
                 {noteText.split('\n\n').map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}

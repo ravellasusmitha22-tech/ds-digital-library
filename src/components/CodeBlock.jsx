@@ -20,13 +20,13 @@ export default function CodeBlock({ code, lang = 'python', className = '', maxHe
         <button
           type="button"
           onClick={copy}
-          className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
+          className="cursor-pointer font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
         >
           {copied ? 'Copied ✓' : 'Copy'}
         </button>
       </div>
       <pre
-        className="overflow-x-auto p-4 font-mono text-[12px] leading-[1.7]"
+        className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7]"
         style={maxHeight ? { maxHeight, overflowY: 'auto' } : undefined}
       >
         <code>{code}</code>

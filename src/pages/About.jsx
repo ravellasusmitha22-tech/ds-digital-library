@@ -37,7 +37,7 @@ export default function About() {
           <h2 className="mt-5 font-heading text-2xl font-bold uppercase leading-tight">
             {profile.name}
           </h2>
-          <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted">
             {profile.roll}
           </p>
           <dl className="mt-6 divide-y divide-line border-y border-line">
@@ -52,7 +52,7 @@ export default function About() {
             ].map(([label, value]) => (
               <div key={label} className="py-2.5">
                 <dt className="label">{label}</dt>
-                <dd className="mt-0.5 text-[12.5px] leading-snug">{value}</dd>
+                <dd className="mt-0.5 text-[13.5px] leading-snug">{value}</dd>
               </div>
             ))}
           </dl>
@@ -60,8 +60,8 @@ export default function About() {
 
         <div className="md:col-span-8">
           <div className="label border-b border-line pb-2">Statement</div>
-          <p className="mt-4 text-[15px] leading-[1.8]">{profile.bio}</p>
-          <p className="mt-4 text-[13.5px] leading-[1.8] text-muted">
+          <p className="mt-4 text-[16px] leading-[1.8]">{profile.bio}</p>
+          <p className="mt-4 text-[14.5px] leading-[1.8] text-muted">
             The library is organised around one rule: every artifact should be usable later. Lecture
             notes stay editable, labs keep their reference implementation, and each project names the
             deliverable instead of stopping at an idea.
@@ -102,8 +102,8 @@ export default function About() {
                     rel="noreferrer"
                     className="flex items-center justify-between py-3 transition-colors hover:text-accent"
                   >
-                    <span className="text-[13px]">{label}</span>
-                    <span className="max-w-[60%] truncate font-mono text-[10px] text-muted">
+                    <span className="text-[14px]">{label}</span>
+                    <span className="max-w-[60%] truncate font-mono text-[11.5px] text-muted">
                       {href?.replace(/^mailto:/, '') || '—'}
                     </span>
                   </a>
@@ -138,14 +138,14 @@ export default function About() {
             },
           ].map((item) => (
             <li key={item.title} className="grid gap-2 border-b border-line py-5 md:grid-cols-12">
-              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted md:col-span-2">
+              <div className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted md:col-span-2">
                 {item.period}
               </div>
               <div className="md:col-span-6">
-                <h3 className="text-[14px] font-medium leading-snug">{item.title}</h3>
-                <p className="mt-0.5 text-[12px] text-muted">{item.org}</p>
+                <h3 className="text-[15px] font-medium leading-snug">{item.title}</h3>
+                <p className="mt-0.5 text-[13px] text-muted">{item.org}</p>
               </div>
-              <p className="text-[12px] leading-relaxed text-muted md:col-span-4">{item.note}</p>
+              <p className="text-[13px] leading-relaxed text-muted md:col-span-4">{item.note}</p>
             </li>
           ))}
         </ol>
@@ -172,15 +172,15 @@ export default function About() {
             ],
           ].map(([n, title, body]) => (
             <div key={n} className="border-t border-ink pt-4">
-              <span className="font-mono text-[10px] text-accent">{n}</span>
+              <span className="font-mono text-[11.5px] text-accent">{n}</span>
               <h3 className="mt-2 font-heading text-sm font-bold uppercase leading-snug">{title}</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{body}</p>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{body}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line px-5 py-4">
-          <p className="text-[12px] text-muted">
+          <p className="text-[13px] text-muted">
             React 18 · Vite · Tailwind CSS v4 · Pyodide · js-yaml
           </p>
           <Link to="/playground" className="btn btn-outline btn-sm">

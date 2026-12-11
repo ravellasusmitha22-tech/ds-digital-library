@@ -44,18 +44,18 @@ export default function Layout({ children }) {
         <div className="wrap">
           <div className="flex h-14 items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2.5" aria-label="Data Science Digital Library, home">
-              <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-gold/70 font-heading text-[10.5px] font-bold tracking-[0.02em]">
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-gold/70 font-heading text-[12px] font-bold tracking-[0.02em]">
                 DS
                 <span className="pointer-events-none absolute inset-[3px] rounded-full border border-gold/30" aria-hidden="true" />
               </span>
-              <span className="font-heading text-[11.5px] uppercase leading-tight tracking-[0.16em]">
+              <span className="font-heading text-[13px] uppercase leading-tight tracking-[0.16em]">
                 Digital Library
                 <span className="hidden font-sans normal-case tracking-normal text-muted sm:inline"> · MBU</span>
               </span>
             </Link>
 
             <div className="flex items-center gap-1">
-              <span className="mr-3 hidden font-mono text-[10px] uppercase tracking-[0.13em] text-muted xl:inline">
+              <span className="mr-3 hidden font-mono text-[11.5px] uppercase tracking-[0.13em] text-muted xl:inline">
                 {profile.name}
               </span>
               <button
@@ -70,7 +70,7 @@ export default function Layout({ children }) {
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                className="flex h-9 cursor-pointer items-center gap-2 border border-line px-3 font-mono text-[10px] uppercase tracking-[0.12em] lg:hidden"
+                className="flex h-9 cursor-pointer items-center gap-2 border border-line px-3 font-mono text-[11.5px] uppercase tracking-[0.12em] lg:hidden"
                 aria-expanded={open}
               >
                 Menu
@@ -86,7 +86,7 @@ export default function Layout({ children }) {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `relative flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.08em] transition-colors ${
+                      `relative flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.08em] transition-colors ${
                         isActive ? 'text-ink' : 'text-muted hover:text-ink'
                       }`
                     }
@@ -117,7 +117,7 @@ export default function Layout({ children }) {
                 <br />
                 <span className="text-muted">Digital Library</span>
               </div>
-              <p className="mt-4 max-w-xs text-[12.5px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-muted">
                 A local-first student workspace for modules, lab notebooks and the six months
                 between the syllabus and the job.
               </p>
@@ -129,7 +129,7 @@ export default function Layout({ children }) {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+                      className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
                     >
                       {item.label}
                     </Link>
@@ -139,18 +139,18 @@ export default function Layout({ children }) {
             </div>
             <div className="md:col-span-3">
               <div className="label mb-3">Record</div>
-              <p className="text-[12.5px] leading-relaxed">{profile.name}</p>
-              <p className="font-mono text-[11.5px] text-muted">{profile.roll}</p>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{profile.university}</p>
-              <p className="mt-1 text-[12.5px] text-muted">Semester {profile.semester}</p>
+              <p className="text-[13.5px] leading-relaxed">{profile.name}</p>
+              <p className="font-mono text-[13px] text-muted">{profile.roll}</p>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{profile.university}</p>
+              <p className="mt-1 text-[13.5px] text-muted">Semester {profile.semester}</p>
             </div>
           </div>
           <div className="ornament mt-10">
             <span aria-hidden="true">✦</span>
           </div>
-          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[11.5px] text-muted sm:flex-row">
+          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-line pt-5 text-[13px] text-muted sm:flex-row">
             <span>© 2026 {profile.university}</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em]">
+            <span className="font-mono text-[11.5px] uppercase tracking-[0.12em]">
               Local-first · React + Vite · No tracking
             </span>
           </div>
@@ -188,12 +188,12 @@ export default function Layout({ children }) {
                       {({ isActive }) => (
                         <>
                           <span className="flex items-baseline gap-3">
-                            <span className={`font-mono text-[10px] ${isActive ? 'text-accent' : 'text-muted'}`}>
+                            <span className={`font-mono text-[11.5px] ${isActive ? 'text-accent' : 'text-muted'}`}>
                               {item.n}
                             </span>
                             <span className="font-heading text-base font-bold uppercase">{item.label}</span>
                           </span>
-                          <span className="font-mono text-[10px] text-muted">↗</span>
+                          <span className="font-mono text-[11.5px] text-muted">↗</span>
                         </>
                       )}
                     </NavLink>
@@ -202,12 +202,12 @@ export default function Layout({ children }) {
               </ul>
             </nav>
             <div className="border-t border-line px-5 py-4">
-              <p className="text-[12.5px]">{profile.name}</p>
-              <p className="font-mono text-[10px] text-muted">{profile.roll}</p>
+              <p className="text-[13.5px]">{profile.name}</p>
+              <p className="font-mono text-[11.5px] text-muted">{profile.roll}</p>
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="mt-3 flex cursor-pointer items-center gap-2 border border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.1em]"
+                className="mt-3 flex cursor-pointer items-center gap-2 border border-line px-3 py-2 font-mono text-[11.5px] uppercase tracking-[0.1em]"
               >
                 {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
                 {theme === 'dark' ? 'Light theme' : 'Dark theme'}

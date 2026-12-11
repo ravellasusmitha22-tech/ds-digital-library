@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import nightSky from '../assets/night-sky.jpg'
 
 // Fixed positions keep the scene steady between renders.
 const EMBERS = [
@@ -70,6 +71,10 @@ export default function MagicBackground() {
 
   return (
     <div ref={stage} className="magic" aria-hidden="true">
+      <div className="magic-photo">
+        <img src={nightSky} alt="" />
+      </div>
+
       <div className="magic-layer" data-depth="0.04">
         <div className="magic-stars" />
       </div>
