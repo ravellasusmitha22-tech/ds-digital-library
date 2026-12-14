@@ -4,6 +4,68 @@ import { useStore } from '../lib/store'
 import { Page, SectionHead } from '../components/ui'
 import ProfileModal from '../components/ProfileModal'
 
+const resume = {
+  objective:
+    'B.Tech Data Science student at Mohan Babu University with foundational knowledge in Python, SQL, data science, web development and data analytics. Seeking an internship or entry-level opportunity to apply technical, analytical and problem-solving skills while continuing to develop professionally in the IT industry.',
+  education: [
+    {
+      period: '3rd year',
+      title: 'B.Tech — Data Science',
+      org: 'Mohan Babu University, Tirupati',
+      note: 'Currently pursuing.',
+    },
+    {
+      period: '2024',
+      title: 'Intermediate',
+      org: 'Narayana Junior College',
+      note: 'Completed in 2024.',
+    },
+    {
+      period: '2022',
+      title: 'Schooling',
+      org: "St. Ann's E.M. School, Krosur",
+      note: 'Completed in 2022.',
+    },
+  ],
+  skills: [
+    ['Programming', ['Python', 'Java']],
+    ['Database', ['SQL', 'MySQL']],
+    ['Data & analytics', ['Data Science Fundamentals', 'Data Analysis', 'Excel', 'Power BI']],
+    ['Web development', ['HTML', 'CSS', 'JavaScript', 'PHP']],
+    ['Soft skills', ['Communication', 'Presentation', 'Teamwork', 'Problem solving', 'Quick learning', 'Creativity']],
+  ],
+  projects: [
+    {
+      name: 'Multi-Agent AI Reasoning & Verification Engine',
+      tag: 'Hackathon project',
+      points: [
+        'Developed a web-based solution focused on AI reasoning, verification and reliable decision-making.',
+        'Designed and built the project website with a hackathon team.',
+        'Implemented the required features and presented the working solution.',
+      ],
+    },
+    {
+      name: 'SkillSwap Platform',
+      tag: 'Software engineering mini project',
+      points: [
+        'Developed a web platform where users share, discover and exchange skills.',
+        'Implemented user authentication, skill management, dashboard, feedback and rating features.',
+        'Used PHP, MySQL, HTML, CSS and JavaScript for development and database integration.',
+      ],
+    },
+  ],
+  activities: [
+    'Participated in a hackathon on the Multi-Agent AI Reasoning & Verification Engine theme and built a working website with a team.',
+    'Participated in an AWS Introduction to Cloud Computing program hosted at Mohan Babu University.',
+  ],
+  certifications: [
+    'Python and SQL learning',
+    'Data Science Fundamentals',
+    'Web Development',
+    'AWS / cloud computing exposure through a university program',
+  ],
+}
+
 const initials = (name) =>
   name
     .split(' ')
@@ -115,6 +177,124 @@ export default function About() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className="mt-14" id="resume">
+        <SectionHead title="Resume" note="One page" />
+
+        <div className="mt-6 border-y border-line py-5">
+          <div className="label">Career objective</div>
+          <p className="mt-2 text-[19px] leading-[1.8]">{resume.objective}</p>
+        </div>
+
+        <div className="mt-8">
+          <div className="label border-b border-line pb-2">Education</div>
+          <ol className="mt-1">
+            {resume.education.map((item) => (
+              <li key={item.title} className="grid gap-2 border-b border-line py-4 md:grid-cols-12">
+                <div className="font-mono text-[14.5px] uppercase tracking-[0.12em] text-muted md:col-span-2">
+                  {item.period}
+                </div>
+                <div className="md:col-span-6">
+                  <h3 className="text-[18px] font-medium leading-snug">{item.title}</h3>
+                  <p className="mt-0.5 text-[16px] text-muted">{item.org}</p>
+                </div>
+                <p className="text-[16px] leading-relaxed text-muted md:col-span-4">{item.note}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-8">
+          <div className="label border-b border-line pb-2">Technical skills</div>
+          <dl className="mt-1 divide-y divide-line">
+            {resume.skills.map(([group, items]) => (
+              <div key={group} className="grid gap-2 py-3.5 md:grid-cols-12">
+                <dt className="text-[16.5px] font-medium md:col-span-3">{group}</dt>
+                <dd className="flex flex-wrap gap-1.5 md:col-span-9">
+                  {items.map((item) => (
+                    <span key={item} className="chip">
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="mt-8">
+          <div className="label border-b border-line pb-2">Projects</div>
+          <div className="mt-1 divide-y divide-line">
+            {resume.projects.map((project) => (
+              <article key={project.name} className="py-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-[18px] font-medium leading-snug">{project.name}</h3>
+                  <span className="font-mono text-[14px] uppercase tracking-[0.12em] text-muted">
+                    {project.tag}
+                  </span>
+                </div>
+                <ul className="mt-2 space-y-1.5">
+                  {project.points.map((point) => (
+                    <li key={point} className="flex gap-2.5 text-[16.5px] leading-relaxed text-muted">
+                      <span aria-hidden="true" className="text-accent">•</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <div>
+            <div className="label border-b border-line pb-2">Hackathons & activities</div>
+            <ul className="mt-1">
+              {resume.activities.map((item) => (
+                <li key={item} className="flex gap-2.5 border-b border-line py-3 text-[16.5px] leading-relaxed">
+                  <span aria-hidden="true" className="text-accent">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <div className="label border-b border-line pb-2">Certifications & learning</div>
+            <ul className="mt-1">
+              {resume.certifications.map((item) => (
+                <li key={item} className="flex gap-2.5 border-b border-line py-3 text-[16.5px] leading-relaxed">
+                  <span aria-hidden="true" className="text-accent">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8 border border-line px-5 py-4">
+          <div className="label">Contact</div>
+          <p className="mt-1 text-[17px] leading-relaxed">
+            {profile.phone || '6281417043'} · ravellasusmitha22@gmail.com ·{' '}
+            <a
+              href="https://linkedin.com/in/sushmitha-ravella-12064a404/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-line underline-offset-4 hover:text-accent"
+            >
+              linkedin.com/in/sushmitha-ravella
+            </a>{' '}
+            ·{' '}
+            <a
+              href={profile.github || 'https://github.com/ravellasusmitha22-tech'}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-line underline-offset-4 hover:text-accent"
+            >
+              github.com/ravellasusmitha22-tech
+            </a>
+          </p>
         </div>
       </section>
 
