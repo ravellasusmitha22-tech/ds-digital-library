@@ -4,6 +4,7 @@ import { useStore } from '../lib/store'
 import { subjects, totalParts } from '../data/curriculum'
 import CodeBlock from '../components/CodeBlock'
 import { Chip, DoneButton, Page, Progress, Tabs } from '../components/ui'
+import { LabIcon } from '../lib/icons'
 
 export default function Labs() {
   const { done, toggleDone, subjectProgress } = useStore()
@@ -68,13 +69,10 @@ export default function Labs() {
                   className="flex flex-1 cursor-pointer items-center gap-4 text-left md:gap-6"
                   aria-expanded={isOpen}
                 >
-                  <span
-                    className={`w-8 shrink-0 font-heading text-lg font-bold tabular-nums ${
-                      isDone ? 'text-accent' : 'text-muted'
-                    }`}
-                  >
-                    {String(lab.n).padStart(2, '0')}
-                  </span>
+                  <LabIcon
+                    id={lab.id}
+                    className={`h-[22px] w-[22px] shrink-0 ${isDone ? 'text-accent' : 'text-muted'}`}
+                  />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[18.5px] font-medium leading-snug">{lab.title}</span>
                     <span className="mt-1 block font-mono text-[15px] uppercase tracking-[0.1em] text-muted">
@@ -128,7 +126,10 @@ export default function Labs() {
                       </div>
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         <Chip>{subject.name}</Chip>
-                        <Chip>Lab {lab.n}</Chip>
+                        <Chip>
+                          <LabIcon id={lab.id} className="mr-1.5 h-4 w-4" />
+                          Lab
+                        </Chip>
                         <Chip>{lab.hours} hours</Chip>
                       </div>
                     </div>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { subjects } from '../data/curriculum'
 import { Page, Progress, SectionHead } from '../components/ui'
+import { ModuleIcon } from '../lib/icons'
 
 export default function Subjects() {
   const { profile, isDone, subjectProgress } = useStore()
@@ -72,13 +73,12 @@ export default function Subjects() {
                         key={module.id}
                         className="flex items-start gap-3 border-b border-line py-2 last:border-0"
                       >
-                        <span
-                          className={`font-mono text-[14.5px] ${
+                        <ModuleIcon
+                          id={module.id}
+                          className={`mt-0.5 h-[19px] w-[19px] shrink-0 ${
                             isDone(module.id) ? 'text-accent' : 'text-muted'
                           }`}
-                        >
-                          {String(module.n).padStart(2, '0')}
-                        </span>
+                        />
                         <span className="flex-1 text-[16.5px] leading-snug">{module.title}</span>
                         <span className="label shrink-0">{module.lectures}L</span>
                       </li>

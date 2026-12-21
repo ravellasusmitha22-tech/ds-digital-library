@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { subjects } from '../data/curriculum'
 import { Chip, DoneButton, Page, Progress, Tabs } from '../components/ui'
+import { ModuleIcon } from '../lib/icons'
 
 export default function Modules() {
   const { done, notes, toggleDone, setNote, subjectProgress } = useStore()
@@ -81,13 +82,12 @@ export default function Modules() {
                       isActive ? 'bg-surface text-ink shadow-[inset_2px_0_0_var(--gold)]' : 'hover:bg-surface/60'
                     }`}
                   >
-                    <span
-                      className={`font-mono text-[14.5px] leading-5 ${
+                    <ModuleIcon
+                      id={module.id}
+                      className={`mt-0.5 h-[20px] w-[20px] shrink-0 ${
                         isActive ? 'text-accent' : 'text-muted'
                       }`}
-                    >
-                      {String(module.n).padStart(2, '0')}
-                    </span>
+                    />
                     <span className="flex-1">
                       <span className="block text-[17px] font-medium leading-snug">{module.title}</span>
                       <span
@@ -118,7 +118,10 @@ export default function Modules() {
 
         <article className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Chip tone="accent">Module {String(active.n).padStart(2, '0')}</Chip>
+            <Chip tone="accent">
+              <ModuleIcon id={active.id} className="mr-1.5 h-4 w-4" />
+              Module
+            </Chip>
             <Chip>{active.lectures} lectures</Chip>
             <Chip>{active.hours} hours</Chip>
             <Chip>
@@ -224,9 +227,6 @@ export default function Modules() {
               label="Mark module complete"
             />
             <div className="flex items-center gap-4">
-              <span className="label">
-                {active.n} / {subject.modules.length}
-              </span>
               <button
                 type="button"
                 disabled={active.n === 1}
