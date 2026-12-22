@@ -25,15 +25,6 @@ const fmtDate = (iso) =>
 
 const SUBJECT_ICONS = { ds: BookOpen, cloud: Cloud }
 
-const initials = (name) =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-
 export default function Home() {
   const { profile, isDone, subjectProgress, overall, solved, targetRole } = useStore()
   const [editing, setEditing] = useState(false)
@@ -110,11 +101,11 @@ export default function Home() {
                 </button>
               </div>
               <div className="flex items-center gap-4 border-b border-line px-6 py-5">
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/50 bg-surface font-heading text-[22px] font-bold">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/50 bg-surface">
                   {profile.photo ? (
                     <img src={profile.photo} alt="Profile photo" className="h-full w-full object-cover" />
                   ) : (
-                    initials(profile.name) || 'RS'
+                    <UserRound className="h-8 w-8 text-accent" strokeWidth={1.8} aria-hidden="true" />
                   )}
                 </span>
                 <div className="min-w-0">

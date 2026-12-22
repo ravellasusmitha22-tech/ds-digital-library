@@ -101,15 +101,6 @@ const HOW_IT_WORKS = [
   ],
 ]
 
-const initials = (name) =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-
 export default function About() {
   const { profile } = useStore()
   const [editing, setEditing] = useState(false)
@@ -129,11 +120,11 @@ export default function About() {
     >
       <section className="grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="panel self-start rounded-3xl p-6 md:col-span-4 md:p-7">
-          <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface font-heading text-[36px] font-bold">
+          <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface">
             {profile.photo ? (
               <img src={profile.photo} alt="" className="h-full w-full object-cover" />
             ) : (
-              initials(profile.name)
+              <UserRound className="h-12 w-12 text-accent" strokeWidth={1.6} aria-hidden="true" />
             )}
           </div>
           <h2 className="mt-5 font-heading text-[30px] font-bold leading-tight tracking-[-0.02em]">

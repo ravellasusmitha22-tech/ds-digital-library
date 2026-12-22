@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ChevronDown, Menu, Moon, Pencil, Sun, X } from 'lucide-react'
+import { ChevronDown, Menu, Moon, Pencil, Sun, UserRound, X } from 'lucide-react'
 import { NAV, NAV_GROUPS } from '../lib/nav'
 import { useStore } from '../lib/store'
 import { themeForPath } from '../lib/theme'
@@ -220,20 +220,16 @@ function TopNav() {
   )
 }
 
-function ProfileSeal({ photo, name, size = 'h-12 w-12', text = 'text-[18px]' }) {
-  const initials = name
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-
+function ProfileSeal({ photo, size = 'h-12 w-12', iconSize = 'h-6 w-6' }) {
   return (
     <span
-      className={`relative flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/50 bg-surface font-heading ${text} font-bold text-ink`}
+      className={`relative flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/50 bg-surface text-ink`}
     >
-      {photo ? <img src={photo} alt="" className="h-full w-full object-cover" /> : initials || 'DS'}
+      {photo ? (
+        <img src={photo} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <UserRound className={`${iconSize} text-accent`} strokeWidth={1.8} aria-hidden="true" />
+      )}
     </span>
   )
 }
@@ -293,9 +289,8 @@ export default function Layout({ children }) {
             >
               <ProfileSeal
                 photo={profile.photo}
-                name={profile.name}
                 size="hidden h-11 w-11 sm:flex"
-                text="text-[17px]"
+                iconSize="h-[22px] w-[22px]"
               />
               <span className="min-w-0">
                 <span className="block truncate font-heading text-[18px] font-bold leading-tight tracking-[-0.02em] sm:text-[22px]">
@@ -396,7 +391,7 @@ export default function Layout({ children }) {
           <div className="drawer-in absolute inset-y-0 left-0 flex w-full max-w-[330px] flex-col border-r border-line bg-card shadow-2xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-5">
               <Link to="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-3">
-                <ProfileSeal photo={profile.photo} name={profile.name} size="h-10 w-10" text="text-[16px]" />
+                <ProfileSeal photo={profile.photo} size="h-10 w-10" iconSize="h-5 w-5" />
                 <span className="min-w-0">
                   <span className="block truncate font-heading text-[19px] font-bold leading-tight tracking-[-0.02em]">
                     {profile.name}

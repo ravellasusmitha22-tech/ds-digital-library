@@ -1,16 +1,7 @@
 import { useState } from 'react'
-import { IdCard as IdCardIcon, Pencil, Printer } from 'lucide-react'
+import { IdCard as IdCardIcon, Pencil, Printer, UserRound } from 'lucide-react'
 import { useStore } from '../lib/store'
 import ProfileModal from '../components/ProfileModal'
-
-const initials = (name) =>
-  name
-    .split(' ')
-    .filter(Boolean)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
 
 export default function IdCard() {
   const { profile } = useStore()
@@ -65,11 +56,11 @@ export default function IdCard() {
 
           <div className="px-6 pt-7">
             <div className="flex items-center gap-4">
-              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface font-heading text-[24px] font-bold leading-none">
+              <div className="relative flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface">
                 {profile.photo ? (
                   <img src={profile.photo} alt="" className="h-full w-full object-cover" />
                 ) : (
-                  initials(profile.name)
+                  <UserRound className="h-10 w-10 text-accent" strokeWidth={1.7} aria-hidden="true" />
                 )}
                 <span className="pointer-events-none absolute inset-[4px] rounded-xl border border-gold/40" aria-hidden="true" />
               </div>
