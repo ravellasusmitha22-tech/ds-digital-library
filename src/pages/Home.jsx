@@ -25,6 +25,15 @@ const fmtDate = (iso) =>
 
 const SUBJECT_ICONS = { ds: BookOpen, cloud: Cloud }
 
+const initials = (name) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .map((word) => word[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
+
 export default function Home() {
   const { profile, isDone, subjectProgress, overall, solved, targetRole } = useStore()
   const [editing, setEditing] = useState(false)
@@ -52,10 +61,9 @@ export default function Home() {
               </span>
               <span className="label">Student command centre</span>
             </div>
-            <h1 className="display mt-6 text-[clamp(3rem,5.4vw,3.75rem)]">
-              Data
-              <br />
-              Science<span className="text-gold">.</span>
+            <h1 className="display mt-6 text-[clamp(2.5rem,5.2vw,3.75rem)]">
+              {profile.name}
+              <span className="text-gold">.</span>
             </h1>
             <p className="mt-4 font-mono text-[17px] uppercase tracking-[0.18em] text-muted">
               Digital library · Lab hub · Semester {profile.semester}
@@ -87,7 +95,7 @@ export default function Home() {
 
           <aside className="md:col-span-5">
             <div className="panel rounded-3xl">
-              <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
                 <span className="flex items-center gap-2.5">
                   <UserRound className="h-5 w-5 text-accent" strokeWidth={1.8} aria-hidden="true" />
                   <span className="label">Student record</span>
@@ -98,13 +106,25 @@ export default function Home() {
                   className="btn btn-outline btn-sm"
                 >
                   <Pencil className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />
-                  Edit
+                  Edit photo &amp; details
                 </button>
+              </div>
+              <div className="flex items-center gap-4 border-b border-line px-6 py-5">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/50 bg-surface font-heading text-[22px] font-bold">
+                  {profile.photo ? (
+                    <img src={profile.photo} alt="Profile photo" className="h-full w-full object-cover" />
+                  ) : (
+                    initials(profile.name) || 'RS'
+                  )}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[18px] font-semibold leading-snug">{profile.name}</div>
+                  <div className="font-mono text-[15px] text-muted">{profile.roll}</div>
+                  <p className="mt-1 text-[16px] leading-snug text-muted">Saved in this browser.</p>
+                </div>
               </div>
               <dl className="divide-y divide-line">
                 {[
-                  ['Name', profile.name],
-                  ['Roll no', profile.roll],
                   ['Programme', profile.program],
                   ['Section', profile.section],
                   ['Year', profile.year],

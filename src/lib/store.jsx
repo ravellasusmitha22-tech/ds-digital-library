@@ -5,7 +5,7 @@ const KEY = 'dslib.v3'
 const STORAGE_VERSION = 2
 
 export const defaultProfile = {
-  name: 'Ravella Susmitha',
+  name: 'Ravella Sushmitha',
   roll: '24102A030104',
   program: 'B.Tech — Data Science',
   dept: 'Computer Science & Engineering (Data Science)',
