@@ -1,20 +1,23 @@
 import { Link } from 'react-router-dom'
+import { BookOpen, Cloud, FlaskConical, IdCard, Layers } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { subjects } from '../data/curriculum'
 import { Page, Progress, SectionHead } from '../components/ui'
 import { ModuleIcon } from '../lib/icons'
+
+const SUBJECT_ICONS = { ds: BookOpen, cloud: Cloud }
 
 export default function Subjects() {
   const { profile, isDone, subjectProgress } = useStore()
 
   return (
     <Page
-      n="01"
+      icon={BookOpen}
       eyebrow="Enrolled courses"
       title="Subjects"
       intro="Two courses this semester. Each pairs ten weeks of lecture material with a lab directory you can run in the browser."
       aside={
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[14.5px] uppercase tracking-[0.1em] text-muted">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[16px] uppercase tracking-[0.1em] text-muted">
           <span>Semester {profile.semester}</span>
           <span>Section {profile.section}</span>
           <span>7 credits</span>
@@ -24,62 +27,68 @@ export default function Subjects() {
       <div className="grid gap-6 lg:grid-cols-2">
         {subjects.map((subject) => {
           const p = subjectProgress(subject)
+          const SubjectIcon = SUBJECT_ICONS[subject.id] || BookOpen
           return (
-            <article key={subject.id} className="flex flex-col border border-line">
-              <div className="flex items-start justify-between border-b border-line px-5 py-4">
-                <div>
-                  <span className="label">{subject.code}</span>
-                  <h2 className="mt-2 font-heading text-2xl font-bold uppercase leading-none">
-                    {subject.name}
-                  </h2>
+            <article key={subject.id} className="panel panel-hover flex flex-col overflow-hidden rounded-3xl">
+              <div className="flex items-start justify-between gap-4 p-6 md:p-7">
+                <div className="flex items-start gap-4">
+                  <span className="icon-tile">
+                    <SubjectIcon className="h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <div>
+                    <span className="label">{subject.code}</span>
+                    <h2 className="mt-1.5 font-heading text-[30px] font-bold leading-tight tracking-[-0.02em]">
+                      {subject.name}
+                    </h2>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <div className="font-heading text-3xl font-bold leading-none tabular-nums">
+                <div className="shrink-0 text-right">
+                  <div className="font-heading text-[36px] font-bold leading-none tabular-nums">
                     {p.pct}%
                   </div>
-                  <div className="label mt-1">complete</div>
+                  <div className="label mt-1.5">complete</div>
                 </div>
               </div>
 
-              <div className="flex-1 px-5 py-5">
-                <p className="text-[17px] leading-relaxed text-muted">{subject.summary}</p>
+              <div className="flex-1 px-6 pb-6 md:px-7 md:pb-7">
+                <p className="text-[19px] leading-relaxed text-muted">{subject.summary}</p>
 
-                <div className="mt-5 space-y-3">
+                <div className="mt-5 space-y-4">
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="label">Modules</span>
-                      <span className="font-mono text-[14.5px] tabular-nums text-muted">
+                      <span className="font-mono text-[16px] tabular-nums text-muted">
                         {p.moduleDone}/{subject.modules.length}
                       </span>
                     </div>
-                    <Progress value={p.modulePct} className="mt-1.5" />
+                    <Progress value={p.modulePct} className="mt-2" />
                   </div>
                   <div>
                     <div className="flex items-baseline justify-between">
                       <span className="label">Lab experiments</span>
-                      <span className="font-mono text-[14.5px] tabular-nums text-muted">
+                      <span className="font-mono text-[16px] tabular-nums text-muted">
                         {p.labDone}/{subject.labs.length}
                       </span>
                     </div>
-                    <Progress value={p.labPct} className="mt-1.5" tone="accent" />
+                    <Progress value={p.labPct} className="mt-2" tone="accent" />
                   </div>
                 </div>
 
                 <div className="mt-6 border-t border-line pt-4">
-                  <div className="label mb-2">Course outline</div>
+                  <div className="label mb-1">Course outline</div>
                   <ol>
                     {subject.modules.map((module) => (
                       <li
                         key={module.id}
-                        className="flex items-start gap-3 border-b border-line py-2 last:border-0"
+                        className="flex items-start gap-3.5 border-b border-line py-3 last:border-0"
                       >
                         <ModuleIcon
                           id={module.id}
-                          className={`mt-0.5 h-[19px] w-[19px] shrink-0 ${
+                          className={`mt-0.5 h-[20px] w-[20px] shrink-0 ${
                             isDone(module.id) ? 'text-accent' : 'text-muted'
                           }`}
                         />
-                        <span className="flex-1 text-[16.5px] leading-snug">{module.title}</span>
+                        <span className="flex-1 text-[18px] leading-snug">{module.title}</span>
                         <span className="label shrink-0">{module.lectures}L</span>
                       </li>
                     ))}
@@ -90,14 +99,16 @@ export default function Subjects() {
               <div className="grid grid-cols-2 gap-px border-t border-line bg-line">
                 <Link
                   to="/modules"
-                  className="bg-paper px-5 py-3 text-center font-mono text-[14.5px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
+                  className="flex items-center justify-center gap-2.5 bg-card px-5 py-4 text-[17px] font-semibold transition-colors hover:bg-ink hover:text-paper"
                 >
+                  <Layers className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                   Read modules
                 </Link>
                 <Link
                   to="/labs"
-                  className="bg-paper px-5 py-3 text-center font-mono text-[14.5px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper"
+                  className="flex items-center justify-center gap-2.5 bg-card px-5 py-4 text-[17px] font-semibold transition-colors hover:bg-ink hover:text-paper"
                 >
+                  <FlaskConical className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                   Open labs
                 </Link>
               </div>
@@ -106,24 +117,24 @@ export default function Subjects() {
         })}
       </div>
 
-      <section className="mt-14">
-        <SectionHead title="Programme record" note="Registry" />
-        <div className="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mt-16">
+        <SectionHead icon={IdCard} title="Programme record" note="Registry" />
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['Student', profile.name],
             ['Roll number', profile.roll],
             ['Department', profile.dept],
             ['Faculty', profile.faculty],
           ].map(([label, value]) => (
-            <div key={label} className="bg-paper px-5 py-5">
+            <div key={label} className="panel px-5 py-5">
               <div className="label">{label}</div>
-              <div className="mt-2 text-[17px] leading-snug">{value}</div>
+              <div className="mt-2 text-[18px] leading-snug">{value}</div>
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[16px] text-muted">
+        <p className="mt-4 text-[18px] text-muted">
           Edit these details on the{' '}
-          <Link to="/id" className="link-underline">
+          <Link to="/id" className="link-underline font-medium text-ink">
             ID card
           </Link>{' '}
           page. Everything is stored in this browser.

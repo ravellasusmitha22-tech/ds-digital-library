@@ -3,28 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #eef3fb;
-  --surface: #e2eaf7;
-  --ink: #0d1730;
-  --muted: #2f3d58;
-  --line: #cbd8ea;
-  --line-strong: #9cb0cf;
-  --accent: #1f4f9e;
-  --accent-ink: #f4f8ff;
-  --accent-2: #6b4bb0;
-  --gold: #8a6a1c;
+  --paper: #f4f7fd;
+  --card: #ffffff;
+  --surface: #e8eef9;
+  --ink: #0c1730;
+  --muted: #3f4f6d;
+  --line: #d7e1f0;
+  --line-strong: #a9bcd8;
+  --accent: #2b5fd9;
+  --accent-ink: #f6f9ff;
+  --accent-2: #7a56d6;
+  --gold: #a9760f;
   --star: #2f4a7a;
   color-scheme: light;
 }
 
 .dark {
   --paper: #070b16;
-  --surface: #0e1626;
-  --ink: #e7eefc;
-  --muted: #c3d3ec;
-  --line: #1c2940;
-  --line-strong: #33486e;
-  --accent: #9cc3ff;
+  --card: #0d1627;
+  --surface: #121d33;
+  --ink: #e9f0ff;
+  --muted: #bccdea;
+  --line: #1e2c46;
+  --line-strong: #38507a;
+  --accent: #8fb9ff;
   --accent-ink: #06101f;
   --accent-2: #c7b4ff;
   --gold: #dcc287;
@@ -34,6 +36,7 @@
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-card: var(--card);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -44,9 +47,9 @@
   --color-accent2: var(--accent-2);
   --color-gold: var(--gold);
 
-  --font-heading: "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-sans: "EB Garamond", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-heading: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -57,14 +60,14 @@
   body {
     background-color: var(--paper);
     background-image:
-      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+      radial-gradient(900px 560px at 10% -10%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
       radial-gradient(760px 520px at 100% 0%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
-      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%);
+      radial-gradient(900px 700px at 50% 120%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
     background-attachment: fixed;
     color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 22px;
-    font-weight: 500;
+    font-size: 20px;
+    font-weight: 400;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -101,23 +104,37 @@
     font: inherit;
     color: inherit;
   }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1180px] px-5 md:px-10;
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-8 xl:px-12;
   }
 
   .label {
-    @apply font-mono text-[14px] uppercase tracking-[0.1em] text-muted;
+    @apply font-mono text-[15px] font-medium uppercase tracking-[0.12em] text-muted;
   }
 
   .display {
-    @apply font-heading font-bold uppercase leading-[0.92] tracking-[0.01em];
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   .h2 {
-    @apply font-heading text-lg font-bold uppercase tracking-[0.02em] md:text-xl;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2rem, 2.4vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   .rule {
@@ -126,48 +143,80 @@
   }
 
   .gilt {
-    box-shadow: inset 0 -1px 0 0 color-mix(in srgb, var(--gold) 45%, transparent);
+    box-shadow: inset 0 -1px 0 0 color-mix(in srgb, var(--gold) 40%, transparent);
+  }
+
+  /* Rounded card surface used across every page. */
+  .panel {
+    @apply rounded-2xl border border-line bg-card;
+    box-shadow:
+      0 1px 2px rgba(4, 10, 25, 0.04),
+      0 18px 44px -32px rgba(4, 10, 25, 0.4);
+  }
+
+  .panel-hover {
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .panel-hover:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+    box-shadow:
+      0 2px 4px rgba(4, 10, 25, 0.05),
+      0 26px 52px -28px rgba(4, 10, 25, 0.42);
   }
 
   .card {
-    @apply border border-line bg-paper transition-colors duration-200;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 12%, transparent);
+    @apply rounded-2xl border border-line bg-card;
+    box-shadow:
+      0 1px 2px rgba(4, 10, 25, 0.04),
+      0 18px 44px -32px rgba(4, 10, 25, 0.4);
   }
 
-  .card-hover {
-    @apply hover:border-line-strong;
+  .icon-tile {
+    @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .icon-tile-sm {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent;
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-transparent px-5 py-3 font-mono text-[15px] uppercase tracking-[0.1em] transition-colors duration-150 select-none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-line-strong bg-card px-6 py-3.5 text-[18px] font-semibold leading-none tracking-[-0.01em] transition-all duration-200 select-none;
+    box-shadow: 0 1px 2px rgba(4, 10, 25, 0.05);
   }
 
   .btn:hover {
     border-color: var(--ink);
+    transform: translateY(-1px);
   }
 
   .btn-solid {
-    @apply border-ink bg-ink text-paper hover:border-accent hover:bg-accent hover:text-accent-ink;
+    @apply border-transparent bg-ink text-paper hover:border-transparent hover:bg-accent hover:text-accent-ink;
   }
 
   .btn-outline {
-    @apply text-ink hover:border-gold hover:bg-ink hover:text-paper;
+    @apply text-ink hover:border-accent hover:bg-surface;
   }
 
   .btn-accent {
-    @apply border-accent bg-accent text-accent-ink hover:border-ink hover:bg-ink hover:text-paper;
+    @apply border-transparent bg-accent text-accent-ink hover:border-transparent hover:bg-ink hover:text-paper;
   }
 
   .btn-sm {
-    @apply px-3 py-2 text-[13.5px];
+    @apply gap-2 rounded-lg px-4 py-2.5 text-[16.5px];
   }
 
   .field {
-    @apply w-full border border-line bg-paper px-3 py-2.5 text-lg outline-none transition-colors focus:border-gold;
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-[19px] outline-none transition-colors focus:border-accent;
   }
 
   .chip {
-    @apply inline-flex items-center border border-line px-2 py-1 font-mono text-[14px] uppercase tracking-[0.07em] text-muted;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1 font-mono text-[15px] font-medium uppercase tracking-[0.06em] text-muted;
   }
 
   .link-underline {
@@ -179,7 +228,7 @@
     align-items: center;
     gap: 0.75rem;
     color: var(--gold);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.3em;
   }
 
@@ -191,6 +240,94 @@
     background: currentColor;
     opacity: 0.45;
   }
+}
+
+/* Sidebar navigation */
+.sidebar {
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.side-link {
+  @apply relative flex items-center gap-3.5 rounded-xl px-4 py-3 text-[19px] font-medium leading-snug transition-colors duration-150;
+  color: var(--muted);
+}
+
+.side-link:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--ink);
+}
+
+.side-link.active {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.side-link .side-ico {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.side-link:hover .side-ico,
+.side-link.active .side-ico {
+  color: var(--accent);
+}
+
+.side-sub {
+  @apply relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[18px] font-medium leading-snug transition-colors duration-150;
+  color: var(--muted);
+}
+
+.side-sub:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--ink);
+}
+
+.side-sub.active {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.side-sub .side-ico {
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.side-sub:hover .side-ico,
+.side-sub.active .side-ico {
+  color: var(--accent);
+}
+
+/* Small entrance for page content */
+.page-enter {
+  animation: page-rise 0.4s ease both;
+}
+
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-in {
+  animation: drawer-in 0.24s ease both;
 }
 
 /* 3D background scene: stars, orbs and rising embers behind every page. */
@@ -400,6 +537,16 @@
   .magic {
     transform: none !important;
   }
+
+  .page-enter,
+  .drawer-in {
+    animation: none;
+  }
+
+  .panel-hover:hover,
+  .btn:hover {
+    transform: none;
+  }
 }
 
 @media print {
@@ -411,13 +558,37 @@
     display: none !important;
   }
 
-  body {
-    background: #fff !important;
-    color: #000 !important;
+  :root {
+    --paper: #fff;
+    --card: #fff;
+    --surface: #fff;
+    --ink: #000;
+    --muted: #222;
+    --line: #999;
+    --line-strong: #000;
+    --accent: #000;
+    --accent-ink: #fff;
+    --gold: #000;
   }
 
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  .print-plain,
+  .print-plain.page-enter {
+    animation: none !important;
+    padding-left: 0 !important;
+    max-width: none !important;
+  }
+
+  .panel,
   .print-plain {
     border-color: #000 !important;
     background: #fff !important;
+    box-shadow: none !important;
   }
 }

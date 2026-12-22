@@ -14,19 +14,19 @@ export default function CodeBlock({ code, lang = 'python', className = '', maxHe
   }
 
   return (
-    <div className={`border border-line bg-surface/40 ${className}`}>
-      <div className="flex items-center justify-between border-b border-line px-3 py-2">
+    <div className={`overflow-hidden rounded-xl border border-line bg-surface/40 ${className}`}>
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
         <span className="label">{lang}</span>
         <button
           type="button"
           onClick={copy}
-          className="cursor-pointer font-mono text-[14.5px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
+          className="cursor-pointer rounded-lg border border-line bg-card px-3 py-1.5 font-mono text-[15px] uppercase tracking-[0.08em] text-muted transition-colors hover:border-line-strong hover:text-ink"
         >
           {copied ? 'Copied ✓' : 'Copy'}
         </button>
       </div>
       <pre
-        className="overflow-x-auto p-4 font-mono text-[16px] leading-[1.7]"
+        className="overflow-x-auto p-4 font-mono text-[17px] leading-[1.7]"
         style={maxHeight ? { maxHeight, overflowY: 'auto' } : undefined}
       >
         <code>{code}</code>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import yaml from 'js-yaml'
 import { useSearchParams } from 'react-router-dom'
+import { FileCode2, Gamepad2, Play, Trash2 } from 'lucide-react'
 import { Page, Tabs } from '../components/ui'
 import CodeEditor from '../components/CodeEditor'
 import { detectPackages, runPython } from '../lib/pyodide'
@@ -242,6 +243,7 @@ function PythonPanel() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={run} disabled={busy} className="btn btn-solid btn-sm disabled:opacity-50">
+            <Play className="h-4 w-4" aria-hidden="true" />
             {busy ? 'Running…' : 'Run code'}
           </button>
           <span className="label">⌘ / Ctrl + Enter</span>
@@ -252,17 +254,18 @@ function PythonPanel() {
               setFigures([])
               setStatus('idle')
             }}
-            className="label cursor-pointer hover:text-ink"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-[16.5px] font-medium text-muted transition-colors hover:text-ink"
           >
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
             Clear output
           </button>
         </div>
-        <label className="flex items-center gap-2">
+        <label className="flex max-w-full flex-wrap items-center gap-2">
           <span className="label">Sample</span>
           <select
             value={sample}
             onChange={(event) => pickSample(event.target.value)}
-            className="field w-auto py-1.5 text-[16px]"
+            className="field w-auto min-w-0 max-w-full rounded-xl py-2 text-[18px]"
           >
             {Object.entries(PY_SAMPLES).map(([key, value]) => (
               <option key={key} value={key}>
@@ -282,10 +285,10 @@ function PythonPanel() {
           <CodeEditor value={code} onChange={setCode} onRun={run} rows={20} ariaLabel="Python code" />
         </div>
 
-        <div className="flex min-h-[320px] flex-col border border-line">
+        <div className="panel flex min-h-[320px] flex-col overflow-hidden rounded-2xl">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="label">Output</span>
-            <span className="flex items-center gap-2 font-mono text-[15px] uppercase tracking-[0.1em] text-muted">
+            <span className="flex items-center gap-2 font-mono text-[17px] uppercase tracking-[0.1em] text-muted">
               <span
                 className={`h-1.5 w-1.5 ${
                   busy ? 'animate-pulse bg-accent' : status === 'Finished' ? 'bg-ink' : 'bg-line-strong'
@@ -296,7 +299,7 @@ function PythonPanel() {
           </div>
           <div ref={outputRef} className="max-h-[420px] flex-1 overflow-auto p-4">
             {lines.length === 0 && figures.length === 0 ? (
-              <p className="font-mono text-[16px] leading-relaxed text-muted">
+              <p className="font-mono text-[18px] leading-relaxed text-muted">
                 {busy ? 'Loading the Python runtime…' : 'Run the code to see stdout, errors and plots.'}
               </p>
             ) : (
@@ -304,7 +307,7 @@ function PythonPanel() {
                 {lines.map((line, index) => (
                   <pre
                     key={index}
-                    className={`whitespace-pre-wrap font-mono text-[16px] leading-[1.65] ${
+                    className={`whitespace-pre-wrap font-mono text-[18px] leading-[1.65] ${
                       line.type === 'err' ? 'text-accent' : 'text-ink'
                     }`}
                   >
@@ -335,7 +338,7 @@ function PythonPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-muted">
         The first run downloads the Python runtime and any libraries your code imports, so it can take
         ten to thirty seconds on a slow connection. After that the session stays warm. Your code never
         leaves this browser.
@@ -382,6 +385,7 @@ function YamlPanel() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => validate()} className="btn btn-solid btn-sm">
+            <FileCode2 className="h-4 w-4" aria-hidden="true" />
             Validate &amp; convert
           </button>
           <span className="label">
@@ -390,12 +394,12 @@ function YamlPanel() {
               : 'waiting for input'}
           </span>
         </div>
-        <label className="flex items-center gap-2">
+        <label className="flex max-w-full flex-wrap items-center gap-2">
           <span className="label">Preset</span>
           <select
             value={preset}
             onChange={(event) => pickPreset(event.target.value)}
-            className="field w-auto py-1.5 text-[16px]"
+            className="field w-auto min-w-0 max-w-full rounded-xl py-2 text-[18px]"
           >
             {preset === 'custom' && <option value="custom">From lab</option>}
             {Object.entries(YAML_SAMPLES).map(([key, value]) => (
@@ -418,10 +422,10 @@ function YamlPanel() {
             onChange={(event) => setText(event.target.value)}
             spellCheck={false}
             aria-label="YAML manifest"
-            className="min-h-[420px] w-full resize-y border border-line bg-surface/50 p-4 font-mono text-[16px] leading-[1.7] outline-none focus:border-ink"
+            className="min-h-[420px] w-full resize-y rounded-2xl border border-line bg-card p-4 font-mono text-[17px] leading-[1.7] outline-none focus:border-accent"
           />
         </div>
-        <div className="flex min-h-[320px] flex-col border border-line">
+        <div className="panel flex min-h-[320px] flex-col overflow-hidden rounded-2xl">
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="label">Parsed document</span>
             <span className={`label ${result?.ok ? '' : 'text-accent'}`}>
@@ -430,17 +434,17 @@ function YamlPanel() {
           </div>
           <div className="max-h-[460px] overflow-auto p-4">
             {!result ? (
-              <p className="font-mono text-[16px] text-muted">Validate to see the parsed output.</p>
+              <p className="font-mono text-[18px] text-muted">Validate to see the parsed output.</p>
             ) : result.ok ? (
-              <pre className="font-mono text-[16px] leading-[1.65]">
+              <pre className="font-mono text-[18px] leading-[1.65]">
                 {JSON.stringify(result.docs.length === 1 ? result.docs[0] : result.docs, null, 2)}
               </pre>
             ) : (
               <div className="border-l-2 border-accent pl-3">
-                <p className="font-mono text-[16px] uppercase tracking-[0.1em] text-accent">
+                <p className="font-mono text-[18px] uppercase tracking-[0.1em] text-accent">
                   {result.line ? `Line ${result.line}, column ${result.column}` : 'Parse error'}
                 </p>
-                <p className="mt-2 font-mono text-[16px] leading-relaxed">{result.message}</p>
+                <p className="mt-2 font-mono text-[18px] leading-relaxed">{result.message}</p>
               </div>
             )}
           </div>
@@ -450,7 +454,7 @@ function YamlPanel() {
         </div>
       </div>
 
-      <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-muted">
+      <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-muted">
         Structural validation only — this catches indentation, tabs and duplicate-key mistakes, not a
         cluster’s schema. Paste a manifest from the Cloud Computing labs to check it quickly.
       </p>
@@ -472,7 +476,7 @@ export default function Playground() {
 
   return (
     <Page
-      n="04"
+      icon={Gamepad2}
       eyebrow="Tools"
       title="Playground"
       intro="Two sandboxes that run entirely in this tab: a real Python runtime compiled to WebAssembly, and a YAML validator for the cloud experiments."

@@ -81,17 +81,17 @@ export default function ProfileModal({ open, onClose }) {
   return (
     <Modal open={open} onClose={onClose} title="Student details" subtitle="Profile">
       <form onSubmit={save} className="space-y-4">
-        <p className="text-[16px] leading-relaxed text-muted">
+        <p className="text-[18px] leading-relaxed text-muted">
           These values appear on the home record, the ID card and the footer. They are saved in this
           browser only.
         </p>
 
-        <div className="flex flex-wrap items-center gap-4 border border-line p-3">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line-strong bg-surface">
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface/40 p-4">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line-strong bg-surface">
             {draft.photo ? (
               <img src={draft.photo} alt="Profile" className="h-full w-full object-cover" />
             ) : (
-              <span className="label text-center leading-tight">No photo</span>
+              <span className="label px-1 text-center leading-tight">No photo</span>
             )}
           </div>
           <div>
@@ -111,11 +111,11 @@ export default function ProfileModal({ open, onClose }) {
                 </button>
               )}
             </div>
-            {photoError && <p className="mt-2 text-[15px] text-accent">{photoError}</p>}
+            {photoError && <p className="mt-2 text-[16px] text-accent">{photoError}</p>}
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           {FIELDS.map((field) => (
             <label key={field.key} className="block">
               <span className="label">{field.label}</span>
@@ -132,7 +132,7 @@ export default function ProfileModal({ open, onClose }) {
           <span className="label">Email</span>
           <input className="field mt-1.5" value={draft.email || ''} onChange={set('email')} autoComplete="off" />
         </label>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3.5 sm:grid-cols-3">
           <label className="block">
             <span className="label">LinkedIn</span>
             <input className="field mt-1.5" value={draft.linkedin || ''} onChange={set('linkedin')} autoComplete="off" />
@@ -154,12 +154,12 @@ export default function ProfileModal({ open, onClose }) {
         <label className="block">
           <span className="label">Bio</span>
           <textarea
-            className="field mt-1.5 min-h-[90px] resize-y"
+            className="field mt-1.5 min-h-[100px] resize-y"
             value={draft.bio || ''}
             onChange={set('bio')}
           />
         </label>
-        <div className="flex items-center justify-end gap-3 pt-1">
+        <div className="flex items-center justify-end gap-3 pt-2">
           <button type="button" onClick={onClose} className="btn btn-outline btn-sm">
             Cancel
           </button>

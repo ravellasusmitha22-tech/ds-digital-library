@@ -1,4 +1,5 @@
 import {
+  Activity,
   Boxes,
   Brain,
   ChartColumn,
@@ -14,11 +15,13 @@ import {
   HardDrive,
   Layers,
   LineChart,
+  MessagesSquare,
   Network,
   ShieldCheck,
   Sigma,
   SlidersHorizontal,
   Split,
+  Sprout,
   Table,
   TrendingUp,
   Workflow,
@@ -59,6 +62,18 @@ const LAB_ICONS = {
   'cloud-l6': Zap, // IAM Policy & Serverless Function
 }
 
+// One icon per project, chosen from its domain.
+const PROJECT_ICONS = {
+  p1: Brain, // Customer Churn Prediction Service
+  p2: ChartColumn, // Retail Sales Intelligence Dashboard
+  p3: MessagesSquare, // Resume ↔ Job Description Matcher
+  p4: Cloud, // Serverless Image Pipeline
+  p5: Container, // Kubernetes Observability Stack
+  p6: Sprout, // Crop Yield Recommender
+  p7: Boxes, // Multi-tenant SaaS on EKS
+  p8: Activity, // Streaming Clickstream Analytics
+}
+
 export function ModuleIcon({ id, className = 'h-[18px] w-[18px]' }) {
   const Icon = MODULE_ICONS[id] || Brain
   return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />
@@ -66,5 +81,10 @@ export function ModuleIcon({ id, className = 'h-[18px] w-[18px]' }) {
 
 export function LabIcon({ id, className = 'h-[18px] w-[18px]' }) {
   const Icon = LAB_ICONS[id] || FlaskConical
+  return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />
+}
+
+export function ProjectIcon({ id, className = 'h-[18px] w-[18px]' }) {
+  const Icon = PROJECT_ICONS[id] || Code
   return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />
 }
