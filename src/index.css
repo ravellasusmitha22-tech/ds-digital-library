@@ -632,61 +632,61 @@ html[data-theme='code'] .chip {
 
 /* ============================================================
    Theme: Skill Tracker (Skills)
-   Same starfield and glow as the Virtual Space theme, with a green
-   accent, top-edge accent cards and amber highlights.
+   Same starfield and glow as the Virtual Space theme, with a blue
+   accent, top-edge accent cards and sky highlights.
    ============================================================ */
 html[data-theme='skills'] {
-  --paper: #f3f7f2;
+  --paper: #f2f6fc;
   --card: #ffffff;
-  --surface: #e4efe4;
-  --ink: #10241a;
-  --muted: #3f5a4b;
-  --line: #cfe0d2;
-  --line-strong: #93b39c;
-  --accent: #0f8a5f;
-  --accent-ink: #f4fff9;
-  --accent-2: #e08a00;
+  --surface: #e4edf9;
+  --ink: #0c1c36;
+  --muted: #40597c;
+  --line: #d0ddee;
+  --line-strong: #93afd2;
+  --accent: #2563eb;
+  --accent-ink: #f6f9ff;
+  --accent-2: #0ea5e9;
   --gold: #b06d00;
-  --star: #2c5a43;
+  --star: #2c4a7a;
   color-scheme: light;
 }
 
 html[data-theme='skills'].dark {
-  --paper: #06130e;
-  --card: #0c2119;
-  --surface: #113024;
-  --ink: #e6fff1;
-  --muted: #9cc7b0;
-  --line: #1c3d2e;
-  --line-strong: #2f6249;
-  --accent: #34d399;
-  --accent-ink: #03150e;
-  --accent-2: #fbbf24;
-  --gold: #fcd34d;
-  --star: #b9f6d5;
+  --paper: #060c18;
+  --card: #0c182c;
+  --surface: #122242;
+  --ink: #e8f1ff;
+  --muted: #a9c1e4;
+  --line: #1e3454;
+  --line-strong: #36598c;
+  --accent: #60a5fa;
+  --accent-ink: #04101f;
+  --accent-2: #38bdf8;
+  --gold: #fbbf24;
+  --star: #cfe2ff;
   color-scheme: dark;
 }
 
-/* Same soft glow and starfield as the main Virtual Space theme, in green. */
+/* Same soft glow and starfield as the main Virtual Space theme, in blue. */
 html[data-theme='skills'] body {
-  background-color: #f1f7f3;
+  background-color: #f2f6fc;
   background-image:
-    radial-gradient(900px 560px at 10% -10%, rgba(16, 185, 129, 0.16), transparent 62%),
-    radial-gradient(760px 520px at 100% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
-    radial-gradient(900px 700px at 50% 120%, rgba(251, 191, 36, 0.1), transparent 65%);
+    radial-gradient(900px 560px at 10% -10%, rgba(37, 99, 235, 0.18), transparent 62%),
+    radial-gradient(760px 520px at 100% 0%, rgba(14, 165, 233, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(124, 92, 214, 0.1), transparent 65%);
   background-attachment: fixed;
 }
 
 html[data-theme='skills'].dark body {
-  background-color: #060d12;
+  background-color: #060c18;
   background-image:
-    radial-gradient(1.2px 1.2px at 34px 48px, rgba(190, 255, 230, 0.55), transparent),
-    radial-gradient(1px 1px at 168px 122px, rgba(160, 230, 255, 0.4), transparent),
-    radial-gradient(1.6px 1.6px at 286px 62px, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1px 1px at 92px 196px, rgba(170, 255, 220, 0.35), transparent),
-    radial-gradient(900px 560px at 10% -10%, rgba(52, 211, 153, 0.26), transparent 62%),
-    radial-gradient(760px 520px at 100% 0%, rgba(96, 165, 250, 0.2), transparent 60%),
-    radial-gradient(900px 700px at 50% 120%, rgba(251, 191, 36, 0.1), transparent 65%);
+    radial-gradient(1.2px 1.2px at 34px 48px, rgba(214, 232, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 168px 122px, rgba(176, 208, 255, 0.45), transparent),
+    radial-gradient(1.6px 1.6px at 286px 62px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 92px 196px, rgba(160, 196, 250, 0.4), transparent),
+    radial-gradient(900px 560px at 10% -10%, rgba(59, 130, 246, 0.3), transparent 62%),
+    radial-gradient(760px 520px at 100% 0%, rgba(56, 189, 248, 0.22), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(124, 92, 255, 0.16), transparent 65%);
   background-size: 340px 240px, 340px 240px, 340px 240px, 340px 240px, auto, auto, auto;
   background-attachment: fixed;
 }
