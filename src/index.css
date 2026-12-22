@@ -336,6 +336,318 @@
   color: var(--accent);
 }
 
+/* ============================================================
+   Theme: Digital Library (Subjects, Modules, Labs)
+   Academic e-book reading look: paper light / deep navy dark,
+   serif display type, book-spine accents and soft violet glow.
+   ============================================================ */
+html[data-theme='library'] {
+  --paper: #f6f1e7;
+  --card: #fffdf8;
+  --surface: #eee7d7;
+  --ink: #171f3f;
+  --muted: #4d5777;
+  --line: #e0d5c1;
+  --line-strong: #b6a688;
+  --accent: #5a45c8;
+  --accent-ink: #fbf9ff;
+  --accent-2: #0f9b8e;
+  --gold: #9a6b0e;
+  --star: #2f3f78;
+  --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  color-scheme: light;
+}
+
+html[data-theme='library'].dark {
+  --paper: #080d21;
+  --card: #121a3a;
+  --surface: #1a244b;
+  --ink: #ece8ff;
+  --muted: #b6b3da;
+  --line: #26315d;
+  --line-strong: #3d4c86;
+  --accent: #a78bfa;
+  --accent-ink: #130c2e;
+  --accent-2: #67e8f9;
+  --gold: #e6cb92;
+  --star: #dbe4ff;
+  color-scheme: dark;
+}
+
+html[data-theme='library'] body {
+  background-color: #f6f1e7;
+  background-image:
+    radial-gradient(900px 600px at 8% -10%, rgba(90, 69, 200, 0.14), transparent 62%),
+    radial-gradient(820px 560px at 100% 0%, rgba(15, 155, 142, 0.12), transparent 60%),
+    radial-gradient(900px 660px at 50% 120%, rgba(90, 69, 200, 0.1), transparent 66%),
+    repeating-linear-gradient(180deg, rgba(23, 31, 63, 0.03) 0 1px, transparent 1px 40px);
+  background-size: auto, auto, auto, 100% 40px;
+  background-attachment: fixed;
+}
+
+html[data-theme='library'].dark body {
+  background-color: #070b1c;
+  background-image:
+    radial-gradient(1000px 640px at 8% -10%, rgba(124, 92, 255, 0.24), transparent 64%),
+    radial-gradient(820px 560px at 100% 0%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(900px 700px at 50% 120%, rgba(91, 70, 201, 0.2), transparent 66%),
+    repeating-linear-gradient(180deg, rgba(214, 206, 255, 0.035) 0 1px, transparent 1px 44px);
+  background-size: auto, auto, auto, 100% 44px;
+  background-attachment: fixed;
+}
+
+html[data-theme='library'] .font-heading {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+html[data-theme='library'] .display,
+html[data-theme='library'] .h2 {
+  letter-spacing: -0.01em;
+}
+
+html[data-theme='library'] header {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--accent) 22%, transparent),
+    0 18px 44px -34px rgba(30, 22, 80, 0.55);
+}
+
+/* Cards read like book pages with a slim spine on the left edge. */
+html[data-theme='library'] .panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 94%, var(--accent) 6%),
+    var(--card) 46%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 26px 52px -38px rgba(30, 22, 80, 0.55);
+}
+
+html[data-theme='library'].dark .panel {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 28px 60px -40px rgba(0, 0, 0, 0.85),
+    0 0 40px -26px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+html[data-theme='library'] .panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 26px;
+  bottom: 26px;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+html[data-theme='library'] .icon-tile,
+html[data-theme='library'] .icon-tile-sm {
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    color-mix(in srgb, var(--accent) 9%, var(--card));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 0 24px -10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+html[data-theme='library'] .panel-hover:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 0 34px -14px color-mix(in srgb, var(--accent) 65%, transparent),
+    0 26px 52px -28px rgba(30, 22, 80, 0.5);
+}
+
+html[data-theme='library'].dark .panel-hover:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 0 38px -12px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 28px 56px -28px rgba(0, 0, 0, 0.7);
+}
+
+/* Reading area: textbook serif body for module notes. */
+html[data-theme='library'] .book-text {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  line-height: 1.85;
+}
+
+html[data-theme='library'] .book-page {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card) 96%, var(--accent) 4%), var(--card) 30%);
+}
+
+/* ============================================================
+   Theme: Futuristic Coding (Playground, Projects, Hackathons)
+   Dark neon grid, monospace display type, glowing interactions.
+   ============================================================ */
+html[data-theme='code'] {
+  --paper: #eef3fa;
+  --card: #ffffff;
+  --surface: #e2ebf6;
+  --ink: #07111f;
+  --muted: #465872;
+  --line: #cfdcea;
+  --line-strong: #93a9c4;
+  --accent: #0e8fb0;
+  --accent-ink: #ffffff;
+  --accent-2: #7c3aed;
+  --gold: #b45309;
+  --star: #334155;
+  --font-heading: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  color-scheme: light;
+}
+
+html[data-theme='code'].dark {
+  --paper: #04070e;
+  --card: #0a1222;
+  --surface: #0f1b31;
+  --ink: #e6f2ff;
+  --muted: #8fa6c6;
+  --line: #172a45;
+  --line-strong: #2b4a72;
+  --accent: #22d3ee;
+  --accent-ink: #02131a;
+  --accent-2: #c084fc;
+  --gold: #facc15;
+  --star: #a5f3fc;
+  color-scheme: dark;
+}
+
+html[data-theme='code'] body {
+  background-color: #eef3fa;
+  background-image:
+    linear-gradient(rgba(14, 143, 176, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 143, 176, 0.08) 1px, transparent 1px),
+    radial-gradient(820px 520px at 90% -10%, rgba(14, 143, 176, 0.2), transparent 60%),
+    radial-gradient(720px 480px at 0% 8%, rgba(124, 58, 237, 0.14), transparent 60%),
+    radial-gradient(900px 640px at 50% 120%, rgba(14, 143, 176, 0.12), transparent 66%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+html[data-theme='code'].dark body {
+  background-color: #04070e;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.085) 1px, transparent 1px),
+    radial-gradient(900px 560px at 86% -10%, rgba(34, 211, 238, 0.2), transparent 62%),
+    radial-gradient(760px 520px at 4% 4%, rgba(192, 132, 252, 0.18), transparent 62%),
+    radial-gradient(900px 700px at 50% 120%, rgba(52, 211, 153, 0.12), transparent 66%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+html[data-theme='code'] .font-heading {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-theme='code'] .display,
+html[data-theme='code'] .h2 {
+  letter-spacing: -0.045em;
+}
+
+html[data-theme='code'] header {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--accent) 45%, transparent),
+    0 16px 46px -28px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+html[data-theme='code'] .panel {
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card) 92%, var(--accent) 8%),
+    var(--card) 40%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 56px -38px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+html[data-theme='code'] .panel-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+/* A light sweep crosses interactive cards on hover. */
+html[data-theme='code'] .panel-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 50%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+
+html[data-theme='code'] .panel-hover:hover::after {
+  transform: translateX(130%);
+}
+
+html[data-theme='code'] .panel-hover:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 0 38px -12px color-mix(in srgb, var(--accent) 75%, transparent),
+    0 24px 50px -30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='code'] .icon-tile,
+html[data-theme='code'] .icon-tile-sm {
+  border-radius: 12px;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    color-mix(in srgb, var(--accent-2) 16%, transparent)
+  );
+  box-shadow: 0 0 26px -10px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+html[data-theme='code'] .btn-solid {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+}
+
+html[data-theme='code'] .btn-solid:hover {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--accent-ink);
+  box-shadow: 0 0 28px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+html[data-theme='code'] .chip {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  color: color-mix(in srgb, var(--ink) 78%, var(--accent));
+}
+
+/* Small theme badge shown in page headers. */
+.theme-badge {
+  @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[13.5px] font-semibold uppercase leading-none tracking-[0.1em];
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+/* Smooth colour change when a route swaps the theme. */
+body,
+.panel,
+.card {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
 /* Small entrance for page content */
 .page-enter {
   animation: page-rise 0.4s ease both;
@@ -582,6 +894,10 @@
   .btn:hover {
     transform: none;
   }
+
+  html[data-theme='code'] .panel-hover::after {
+    display: none;
+  }
 }
 
 @media print {
@@ -593,7 +909,8 @@
     display: none !important;
   }
 
-  :root {
+  :root,
+  html[data-theme] {
     --paper: #fff;
     --card: #fff;
     --surface: #fff;
@@ -604,13 +921,20 @@
     --accent: #000;
     --accent-ink: #fff;
     --gold: #000;
+    --font-heading: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   }
 
-  body {
+  body,
+  html[data-theme] body {
     background: #fff !important;
     background-image: none !important;
     color: #000 !important;
     font-size: 12pt;
+  }
+
+  html[data-theme] .panel::before,
+  html[data-theme] .panel-hover::after {
+    display: none !important;
   }
 
   .print-plain,

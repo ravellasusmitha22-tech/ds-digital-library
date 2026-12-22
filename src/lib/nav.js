@@ -14,8 +14,9 @@ import {
   UserRound,
 } from 'lucide-react'
 
-// Sidebar hierarchy: Subjects holds its modules and labs;
-// Hackathon holds the playground, projects and hackathon activities.
+// Navigation hierarchy:
+// Subjects holds its modules, labs and learning materials;
+// Hackathon holds the playground and projects.
 export const NAV_GROUPS = [
   { type: 'link', to: '/', label: 'Home', icon: House },
   {
@@ -24,9 +25,9 @@ export const NAV_GROUPS = [
     label: 'Subjects',
     icon: BookOpen,
     children: [
-      { to: '/subjects', label: 'All subjects', icon: Library },
       { to: '/modules', label: 'Modules', icon: Layers },
       { to: '/labs', label: 'Labs', icon: FlaskConical },
+      { to: '/subjects', label: 'Learning Materials', icon: Library },
     ],
   },
   {
@@ -37,9 +38,9 @@ export const NAV_GROUPS = [
     children: [
       { to: '/playground', label: 'Playground', icon: Gamepad2 },
       { to: '/projects', label: 'Projects', icon: Rocket },
-      { to: '/hackathons', label: 'Hackathons', icon: CalendarDays },
     ],
   },
+  { type: 'link', to: '/hackathons', label: 'Hackathons', icon: CalendarDays },
   { type: 'link', to: '/skills', label: 'Skills', icon: BrainCircuit },
   { type: 'link', to: '/careers', label: 'Careers', icon: Briefcase },
   { type: 'link', to: '/id', label: 'ID Card', icon: IdCard },

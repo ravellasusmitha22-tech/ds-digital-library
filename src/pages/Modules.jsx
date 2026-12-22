@@ -179,7 +179,7 @@ export default function Modules() {
           </div>
 
           <div className="mt-9">
-            <div className="panel rounded-3xl p-5 md:p-6">
+            <div className="panel book-page rounded-3xl p-5 md:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
                 <div className="flex items-center gap-2.5">
                   <span className="label">Notes</span>
@@ -243,11 +243,11 @@ export default function Modules() {
                 <textarea
                   value={noteText}
                   onChange={(event) => setDraft(event.target.value)}
-                  className="mt-4 min-h-[320px] w-full resize-y rounded-xl border border-line bg-surface/40 p-4 text-[19px] leading-[1.75] outline-none focus:border-accent"
+                  className="book-text mt-4 min-h-[320px] w-full resize-y rounded-xl border border-line bg-surface/40 p-4 text-[19px] leading-[1.75] outline-none focus:border-accent"
                   aria-label="Module notes"
                 />
               ) : (
-                <div className="mt-4 space-y-4 text-[19px] leading-[1.8]">
+                <div className="book-text mt-4 space-y-4 text-[19px] leading-[1.8]">
                   {noteText.split('\n\n').map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}

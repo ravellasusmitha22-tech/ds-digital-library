@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, Moon, Pencil, Sun, X } from 'lucide-react'
 import { NAV, NAV_GROUPS } from '../lib/nav'
 import { useStore } from '../lib/store'
+import { themeForPath } from '../lib/theme'
 import MagicBackground from './MagicBackground'
 import ProfileModal from './ProfileModal'
 
@@ -242,6 +243,12 @@ export default function Layout({ children }) {
   const [open, setOpen] = useState(false)
   const [editing, setEditing] = useState(false)
   const location = useLocation()
+  const pageTheme = themeForPath(location.pathname)
+
+  // Switch the visual theme before the new page paints.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = pageTheme
+  }, [pageTheme])
 
   useEffect(() => {
     setOpen(false)
@@ -264,8 +271,8 @@ export default function Layout({ children }) {
   }, [open])
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col">
-      <MagicBackground />
+    <div className={`theme-${pageTheme} relative isolate flex min-h-screen flex-col`}>
+      {pageTheme === 'space' && <MagicBackground />}
 
       <header className="no-print sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-xl">
         <div className="wrap flex h-[68px] items-center justify-between gap-3">

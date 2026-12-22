@@ -61,7 +61,7 @@ export default function Home() {
               </span>
               <span className="label">Student command centre</span>
             </div>
-            <h1 className="display mt-6 text-[clamp(2.5rem,5.2vw,3.75rem)]">
+            <h1 className="display mt-6 text-[clamp(3rem,5.2vw,3.75rem)]">
               {profile.name}
               <span className="text-gold">.</span>
             </h1>

@@ -1,19 +1,36 @@
 import { useEffect } from 'react'
-import { Check, X } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
+import { BookOpen, Check, Code2, X } from 'lucide-react'
+import { themeForPath } from '../lib/theme'
+
+const THEME_BADGE = {
+  library: { label: 'Digital Library', icon: BookOpen },
+  code: { label: 'Futuristic Coding', icon: Code2 },
+}
 
 export function Page({ icon: Icon, eyebrow, title, intro, children, aside }) {
+  const { pathname } = useLocation()
+  const badge = THEME_BADGE[themeForPath(pathname)]
+  const BadgeIcon = badge?.icon
+
   return (
     <div className="wrap page-enter print-plain">
       <header className="border-b border-line pb-10 pt-10 md:pb-12 md:pt-14">
         <div className="grid items-end gap-8 md:grid-cols-12">
           <div className="md:col-span-7">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               {Icon && (
                 <span className="icon-tile">
                   <Icon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
                 </span>
               )}
               <span className="label">{eyebrow}</span>
+              {badge && (
+                <span className="theme-badge">
+                  <BadgeIcon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  {badge.label}
+                </span>
+              )}
             </div>
             <h1 className="display mt-5 text-[clamp(3rem,5vw,3.75rem)]">{title}</h1>
           </div>
