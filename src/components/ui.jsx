@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { BookOpen, Check, Code2, X } from 'lucide-react'
+import { BookOpen, BrainCircuit, Check, Code2, IdCard, X } from 'lucide-react'
 import { themeForPath } from '../lib/theme'
 
 const THEME_BADGE = {
   library: { label: 'Digital Library', icon: BookOpen },
   code: { label: 'Futuristic Coding', icon: Code2 },
+  skills: { label: 'Skill Tracker', icon: BrainCircuit },
+  id: { label: 'Student Identity', icon: IdCard },
 }
 
 export function Page({ icon: Icon, eyebrow, title, intro, children, aside }) {

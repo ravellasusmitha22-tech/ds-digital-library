@@ -29,7 +29,11 @@
           ? 'library'
           : /^\/(playground|projects|hackathons)(\/|$)/.test(path)
             ? 'code'
-            : 'space'
+            : /^\/skills(\/|$)/.test(path)
+              ? 'skills'
+              : /^\/id(\/|$)/.test(path)
+                ? 'id'
+                : 'space'
         document.documentElement.dataset.theme = theme
       })()
     </script>

@@ -16,6 +16,10 @@ export default function IdCard() {
               <IdCardIcon className="h-8 w-8" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span className="label">Identity</span>
+            <span className="theme-badge">
+              <IdCardIcon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              Student Identity
+            </span>
           </div>
           <h1 className="display mt-5 text-[clamp(3rem,5vw,3.75rem)]">ID Card</h1>
           <p className="mt-3 max-w-lg text-[19px] leading-relaxed text-muted">
